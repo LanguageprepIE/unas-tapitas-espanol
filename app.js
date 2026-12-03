@@ -396,7 +396,7 @@ window.addEventListener('hashchange',()=>{
   helpFocus.focus({preventScroll:true});
   helpFocus.scrollIntoView({block:'center'});
  }if(state.section==='learn'&&state.helpReturn){$('#lesson-'+state.lessonOpen).scrollIntoView({block:'start'});$('#lesson-'+state.lessonOpen+' summary').focus({preventScroll:true});}});
-window.addEventListener('beforeunload',e=>{if(state.draft.trim()||state.reflection.trim()||Object.values(state.commWork).some(text=>text.trim())||aulaState.draft.trim()||Object.values(aulaState.notes).some(note=>note.trim())){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(state.draft.trim()||state.reflection.trim()||Object.values(state.commWork).some(text=>text.trim())||aulaState.draft.trim()||Object.values(aulaState.notes).some(note=>note.trim())||['u3-draft','u3-evidence','u3-oral','u3-mini','u3-date-note','u3-profile-note'].some(id=>u3.answers[id]?.trim())){e.preventDefault();e.returnValue='';}});
 const live=document.createElement('div');live.id='announcement';live.setAttribute('role','status');live.setAttribute('aria-live','polite');live.className='visually-hidden';document.body.append(live);
 const initialReferenceFocus=applyRoute();render();
 if(initialReferenceFocus)aulaFocus(initialReferenceFocus,true);
