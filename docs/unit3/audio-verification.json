@@ -868,15 +868,15 @@
   },
   {
     "id": "M06",
-    "sha256": "9117e02eb93d7a0bad086b57b61d1f54392a660aa61ac1c7169aa7d9e766512f",
-    "seconds": 1.254,
-    "meanDb": -17.6,
-    "peakDb": -3.2,
+    "sha256": "b6b3a29355fa83c5d5b6af0e0cc2cc88dcf8e858e695132df57cef9a334c88e2",
+    "seconds": 1.228,
+    "meanDb": -22.7,
+    "peakDb": -8.1,
     "takes": [
       {
         "text": "junio",
         "voice": "L",
-        "generation": "NiEkNOVAYoDjRrX7xv2L"
+        "generation": "KZrIXoAEGmQeiflNe0dE"
       }
     ]
   },
