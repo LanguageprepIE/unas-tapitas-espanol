@@ -566,8 +566,11 @@ test('Unit 3 warns before closing with open writing but not for short practice a
  const h=await harness({initialHash:'#course/1st-year/unit/3/communicate'}),main=h.get('#main');
  const write=(id,value)=>main.listeners.input({target:{id,value,dataset:{u3Input:''}}});
  const warns=()=>{let warned=false;h.window.listeners.beforeunload({preventDefault(){warned=true}});return warned;};
+ const fields=['u3-draft','u3-evidence','u3-oral','u3-mini','u3-date-note','u3-profile-note'];
+ // The VM harness imports the same module state across test cases.
+ for(const id of fields)write(id,'');
  assert.equal(warns(),false);
- for(const id of ['u3-draft','u3-evidence','u3-oral','u3-mini','u3-date-note','u3-profile-note']){
+ for(const id of fields){
   write(id,'Una ficha ficticia.');
   h.route('home');
   assert.equal(warns(),true,id);
