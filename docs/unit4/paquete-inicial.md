@@ -24,7 +24,7 @@ Borrador interno para First Year. Basado en L05, G05–06, G09–10 y G34 de la 
 - Mara: «Mi hermano Teo alimenta a Nube por la mañana».
 - Inés: «Sí. Por la tarde yo cuido a Nube».
 
-Pasada 1: «¿De qué animal hablan?» (gata; distractores: perra, coneja). Pasada 2: unir **Inés → cuida por la tarde** y **Teo → alimenta por la mañana**. Tras contestar o elegir «Ver transcripción», ofrecer el texto para comprobar indicios. Nube es la mascota del ensayo; Coco solo aparece en la misión. Presentar los dos contextos por separado.
+Pasada 1: «¿De qué animal hablan?» (gata; distractores: perra, coneja). Pasada 2: unir **Inés → cuida por la tarde** y **Teo → alimenta por la mañana**. Tras contestar o elegir «Ver transcripción», ofrecer el texto para comprobar indicios. Nube es la gata de la escucha de ensayo y del contraste femenino de Explore. Coco es el perro del contraste masculino, la misión y Play. Presentar cada contexto de forma explícita.
 
 Seguir con una lectura breve y una transformación: «Hay un gato en casa de Mara. El gato es de Mara» → «Es su gato» → «Son sus gatos». Cerrar con dos frases sobre un personaje inventado usando un parentesco y una acción. No solicitar nombres ni detalles reales.
 

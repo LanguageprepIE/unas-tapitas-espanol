@@ -502,3 +502,60 @@ test('the library opened from Unit 1 navigation offers a return to the original 
  h.route('communicate');
  assert(focused);assert.match(h.get('#main').innerHTML,/Notas de Inés/);
 });
+
+test('Unit 4 prototype routes show Learn A and Explore but not unfinished sections',async()=>{
+ const h=await harness();
+ h.route('course/1st-year');
+ assert.match(h.get('#main').innerHTML,/Prototype · Learn A and Explore/);
+ for(const mode of ['en','bi','es']){
+  h.mode(mode);
+  for(const s of ['overview','learn','explore']){
+   h.route('course/1st-year/unit/4/'+s);
+   const html=h.get('#main').innerHTML;
+   assert.match(html,/<h1 lang="es">Mi gente<\/h1>/);
+   assert.match(html,new RegExp('unit/4/'+s+'" aria-current="page"'));
+   assert.doesNotMatch(html,/undefined/);
+  }
+  h.route('course/1st-year/unit/4/learn');
+  assert.equal(h.get('#main').innerHTML.includes("Mara&#39;s cousin"),mode!=='es');
+ }
+ for(const s of ['practise','communicate','play']){
+  h.route('course/1st-year/unit/4/'+s);
+  assert.equal(h.location.hash,'#course/1st-year');
+ }
+});
+
+test('Unit 4 Learn accepts a retry and Explore keeps separate scenes through library and language changes',async()=>{
+ const h=await harness({initialHash:'#course/1st-year/unit/4/learn'});
+ click(h,'u4-person',{value:'Teo'});
+ assert.match(h.get('#announcement').textContent,/Look for/);
+ click(h,'u4-person',{value:'Inés'});
+ assert.match(h.get('#announcement').textContent,/Inés says/);
+ const route='course/1st-year/unit/4/explore';
+ h.route(route);
+ click(h,'u4-article',{value:'0:el'});
+ assert.match(h.get('#main').innerHTML,/has not been introduced/);
+ click(h,'u4-article',{value:'0:una'});
+ assert.match(h.get('#main').innerHTML,/masculine or feminine/);
+ click(h,'u4-article',{value:'0:un'});
+ click(h,'u4-article',{value:'1:el'});
+ assert.match(h.get('#main').innerHTML,/El perro se llama Coco/);
+ click(h,'u4-scene',{value:'nube'});
+ click(h,'u4-article',{value:'0:una'});
+ click(h,'u4-article',{value:'1:la'});
+ assert.match(h.get('#main').innerHTML,/La gata se llama Nube/);
+ h.document.body.listeners.click({target:{closest:()=>({id:'u4-agreement',dataset:{action:'open-library'}})}});
+ h.route('library/agreement');
+ assert.match(h.get('#main').innerHTML,/Back to my activity/);
+ let focused=false;h.get('#u4-agreement').focus=()=>{focused=true;};
+ h.mode('es');
+ h.route(route);
+ assert.equal(focused,true);
+ assert.match(h.get('#main').innerHTML,/La gata se llama Nube/);
+ assert.match(h.get('#main').innerHTML,/Nube es la gata de la que ya estamos hablando/);
+ click(h,'u4-scene',{value:'coco'});
+ assert.match(h.get('#main').innerHTML,/Hay un perro en el refugio/);
+ h.route('course/1st-year/unit/4/learn');
+ assert.match(h.get('#main').innerHTML,/Sí. Inés dice/);
+ assert.equal(h.storage.size,0);
+});
