@@ -506,7 +506,7 @@ test('the library opened from Unit 1 navigation offers a return to the original 
 test('Unit 4 prototype routes show Learn A and Explore but not unfinished sections',async()=>{
  const h=await harness();
  h.route('course/1st-year');
- assert.match(h.get('#main').innerHTML,/Prototype · Learn A and Explore/);
+ assert.match(h.get('#main').innerHTML,/Preview · Learn A–D and Explore/);
  for(const mode of ['en','bi','es']){
   h.mode(mode);
   for(const s of ['overview','learn','explore']){
@@ -558,4 +558,36 @@ test('Unit 4 Learn accepts a retry and Explore keeps separate scenes through lib
  h.route('course/1st-year/unit/4/learn');
  assert.match(h.get('#main').innerHTML,/Sí. Inés dice/);
  assert.equal(h.storage.size,0);
+});
+
+test('Unit 4 Learn B through D teach different patterns and keep feedback between blocks',async()=>{
+ const h=await harness({initialHash:'#course/1st-year/unit/4/learn'});
+ for(const [block, wrong, right, expected] of [['pets','1','0','Nube matches'],['possession','0','1','Use sus'],['care','1','2','Paseo has']]){
+  click(h,'u4-block',{value:block});
+  click(h,'u4-learn-answer',{value:wrong});
+  assert.doesNotMatch(h.get('#announcement').textContent,new RegExp(expected));
+  click(h,'u4-learn-answer',{value:right});
+  assert.match(h.get('#announcement').textContent,new RegExp(expected));
+ }
+ click(h,'u4-block',{value:'pets'});
+ assert.match(h.get('#main').innerHTML,/Nube matches/);
+ h.mode('es');
+ assert.match(h.get('#main').innerHTML,/Nube encaja/);
+ assert.doesNotMatch(h.get('#main').innerHTML,/Nube matches/);
+});
+
+test('Unit 4 possessives change with number and speaker, not the owner name',async()=>{
+ const h=await harness({initialHash:'#course/1st-year/unit/4/explore'});
+ click(h,'u4-lab',{value:'possessives'});
+ assert.match(h.get('#main').innerHTML,/Es el perro de Mara.*Es su perro/);
+ click(h,'u4-number',{value:'two'});
+ assert.match(h.get('#announcement').textContent,/Son sus perros/);
+ click(h,'u4-owner',{value:'Inés'});
+ assert.match(h.get('#announcement').textContent,/Son los perros de Inés\. Son sus perros/);
+ click(h,'u4-speaker',{value:'owner'});
+ assert.match(h.get('#announcement').textContent,/Son mis perros/);
+ click(h,'u4-number',{value:'one'});
+ assert.match(h.get('#announcement').textContent,/Es mi perro/);
+ click(h,'u4-lab',{value:'articles'}); click(h,'u4-lab',{value:'possessives'});
+ assert.match(h.get('#main').innerHTML,/Es el perro de Inés.*Es mi perro/);
 });
