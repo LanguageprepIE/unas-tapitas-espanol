@@ -1,7 +1,7 @@
 import {courseHash,unitHash} from './catalogue.mjs';
 
 const route=section=>unitHash(section,'1st-year','4');
-const tabs=[['overview','Overview','Inicio'],['learn','Learn','Aprende'],['explore','Explore','Explora']];
+const tabs=[['overview','Overview','Inicio'],['learn','Learn','Aprende'],['explore','Explore','Explora'],['practise','Practise','Practica']];
 const profiles=[
  {name:'Mara',phrase:'Soy Mara.',en:"I'm Mara."},
  {name:'Inés',phrase:'Soy Inés, la prima de Mara.',en:"I'm Inés, Mara's cousin."},
@@ -24,7 +24,30 @@ const scenes={
  coco:{noun:'perro',name:'Coco',place:'en el refugio',articles:['un','el'],wrong:['una','la'],specific:['Coco is the dog already introduced.','Coco es el perro del que ya estamos hablando.']},
  nube:{noun:'gata',name:'Nube',place:'en casa de Mara',articles:['una','la'],wrong:['un','el'],specific:['Nube is the cat already introduced.','Nube es la gata de la que ya estamos hablando.']}
 };
-export function newUnit4State(){return {scene:'coco',learn:null,learnBlock:'people',lab:'articles',lessonAnswers:{},possessive:{owner:'Mara',number:'one',speaker:'other'},answers:{coco:[null,null],nube:[null,null]}};}
+const adoptionCards=[
+ ['A · Jornada de adopción en Quito (Ecuador)','Hay perros y gatos. Conoce a Coco. Es un perro tranquilo.'],
+ ['B · Animales en adopción en Fingal (Irlanda)','Esta es Brisa. Es una gata curiosa. Vive con una familia de acogida.']
+];
+const readingQuestions=[
+ {q:['Which animals are at the Quito event?','¿Qué animales hay en la jornada de Quito?'],options:['Solo perros','Perros y gatos','Solo gatos'],answer:1,
+  hint:['Look for a sentence with hay.','Busca una frase con hay.'],
+  ok:['The notice says «Hay perros y gatos». The word «y» links both animals.','El cartel dice «Hay perros y gatos». La palabra «y» une los dos animales.'],
+  retry:['Reread the first sentence of card A. Does it name one type of animal or more?','Vuelve a leer la primera frase de la tarjeta A. ¿Nombra un tipo de animal o más?']},
+ {q:['Where does Brisa live?','¿Dónde vive Brisa?'],options:['En el refugio','En el parque','Con una familia de acogida'],answer:2,
+  hint:['Look for «Vive con…» on card B.','Busca «Vive con…» en la tarjeta B.'],
+  ok:['The profile says «Vive con una familia de acogida». A foster family looks after her temporarily.','La ficha dice «Vive con una familia de acogida». La familia la cuida temporalmente.'],
+  retry:['Look at card B again. Does it say she lives in a place, or with someone?','Vuelve a la tarjeta B. ¿Dice que vive en un lugar o con alguien?']}
+];
+const purposes=['A announces an event («Jornada de adopción»). B introduces Brisa («Esta es Brisa»). Card A mentions Coco too, but its main purpose is to announce the event.','A anuncia una jornada («Jornada de adopción»). B presenta a Brisa («Esta es Brisa»). A también menciona a Coco, pero su objetivo principal es anunciar la jornada.'];
+export function unit4ReadingFeedback(s,action,value){
+ if(action==='u4-reading-model')return s.readingModel?purposes:null;
+ const index=Number(value.split(':')[0]),q=readingQuestions[index];
+ if(!q)return null;
+ if(action==='u4-reading-hint')return s.readingHints[index]?q.hint:null;
+ const answer=s.readingAnswers[index];
+ return answer===null?null:answer===q.answer?q.ok:q.retry;
+}
+export function newUnit4State(){return {readingAnswers:[null,null],readingHints:[false,false],readingModel:false,scene:'coco',learn:null,learnBlock:'people',lab:'articles',lessonAnswers:{},possessive:{owner:'Mara',number:'one',speaker:'other'},answers:{coco:[null,null],nube:[null,null]}};}
 export function unit4Choice(s,action,value){
  if(action==='u4-block'&&learnMenu.some(([id])=>id===value)){s.learnBlock=value;return true;}
  if(action==='u4-lab'&&labMenu.some(([id])=>id===value)){s.lab=value;return true;}
@@ -32,6 +55,13 @@ export function unit4Choice(s,action,value){
  if(action==='u4-owner'&&['Mara','Inés'].includes(value)){s.possessive.owner=value;return true;}
  if(action==='u4-number'&&['one','two'].includes(value)){s.possessive.number=value;return true;}
  if(action==='u4-speaker'&&['owner','other'].includes(value)){s.possessive.speaker=value;return true;}
+ if(action==='u4-reading-model'&&value==='toggle'){s.readingModel=!s.readingModel;return true;}
+ if(action==='u4-reading-hint'&&['0','1'].includes(value)){
+   const i=Number(value);s.readingHints[i]=!s.readingHints[i];return true;
+ }
+ if(action==='u4-reading-answer'&&/^[01]:[012]$/.test(value)){
+   const [i,choice]=value.split(':').map(Number);s.readingAnswers[i]=choice;return true;
+ }
  if(action==='u4-person'&&profiles.some(p=>p.name===value)){s.learn=value;return true;}
  if(action==='u4-scene'&&Object.hasOwn(scenes,value)){s.scene=value;return true;}
  if(action==='u4-article'){
@@ -69,12 +99,28 @@ export function renderUnit4(section,{state:s,mode,L,T,E}){
  const learnNav=()=>menu(learnMenu,s.learnBlock,'u4-block',['Choose a Learn block','Elige un bloque de Learn']);
  const labNav=()=>menu(labMenu,s.lab,'u4-lab',['Choose an Explore activity','Elige una actividad de Explore']);
  let inner;
- if(section==='learn'&&s.learnBlock!=='people'){
+ if(section==='practise'){
+  inner=`<section class="panel" aria-labelledby="u4-reading-title"><h2 id="u4-reading-title">${L('Two ways to talk about adoption','Dos formas de hablar de adopción')}</h2>
+  <p>${L('Read both cards in Spanish. Find the clue that helped you answer.','Lee las dos tarjetas en español. Busca la pista que te ayuda a responder.')}</p>
+  <p class="small">${L('Two fictional classroom examples, not live notices.','Dos ejemplos inventados para la clase, no avisos reales.')}</p>
+  <div class="catalogue-grid">${adoptionCards.map(([title,copy])=>`<article lang="es"><h3>${html(title)}</h3><p>${html(copy)}</p></article>`).join('')}</div>
+  ${readingQuestions.map((q,i)=>{
+   const note=unit4ReadingFeedback(s,'u4-reading-answer',String(i));
+   const hint=control('u4-reading-hint-'+i,'u4-reading-hint',String(i),L('Reading clue','Pista de lectura'),s.readingHints[i]);
+   return `<div role="group" aria-labelledby="u4-reading-q-${i}"><h3 id="u4-reading-q-${i}">${i+1}. ${L(...q.q)}</h3><div class="flow-actions">${q.options.map((o,j)=>control('u4-reading-answer-'+i+'-'+j,'u4-reading-answer',i+':'+j,`<span lang="es">${html(o)}</span>`,s.readingAnswers[i]===j)).join('')}</div>
+   <p>${hint}</p>${s.readingHints[i]?`<p>${L(...q.hint)}</p>`:''}${note?`<p id="u4-reading-feedback-${i}">${L(...note)}</p>`:''}</div>`;
+  }).join('')}
+  <div role="group" aria-labelledby="u4-reading-compare"><h3 id="u4-reading-compare">${L('Compare the two cards','Compara las dos tarjetas')}</h3>
+  <p>${L('Which card mainly announces an event, and which mainly introduces one animal?','¿Qué tarjeta se usa sobre todo para anunciar una jornada y cuál para presentar a un animal?')}</p>
+  ${control('u4-reading-model','u4-reading-model','toggle',L('Compare with a model','Compara con un modelo'),s.readingModel)}
+  ${s.readingModel?`<p>${L(...purposes)}</p>`:''}</div>
+  <p><a id="u4-reading-agreement" data-action="open-library" href="#library/agreement">${L('Help: articles, gender and number','Ayuda: artículos, género y número')}</a></p></section>`;
+ }else if(section==='learn'&&s.learnBlock!=='people'){
   const b=learnBlocks[s.learnBlock],note=unit4LessonNote(s);
   inner=`${learnNav()}<section class="panel"><h2>${L(...b.label)}</h2><p>${L(...b.intro)}</p>
   <ul class="examples">${b.examples.map(([es,en])=>`<li>${text(es,en)}</li>`).join('')}</ul>
   <div role="group" aria-labelledby="u4-block-question"><h3 id="u4-block-question" lang="es">${html(b.question)}</h3><div class="flow-actions">${b.options.map((o,i)=>control('u4-learn-answer-'+i,'u4-learn-answer',String(i),`<span lang="es">${html(o)}</span>`,s.lessonAnswers[s.learnBlock]===i)).join('')}</div></div>
-  <p>${note?L(...note):''}</p><p>${link('explore','Take the pattern to Explore','Prueba la estructura en Explore')}</p></section>`;
+  <p>${note?L(...note):''}</p><p>${link('explore','Take the pattern to Explore','Prueba la estructura en Explore')}</p>${s.learnBlock==='pets'?`<p>${link('practise','Read two adoption cards','Lee dos tarjetas de adopción')}</p>`:''}</section>`;
  }else if(section==='learn'){
   inner=`${learnNav()}<section class="panel" aria-labelledby="u4-people"><h2 id="u4-people">${L("Mara’s people","La gente de Mara")}</h2><p>${L('Read what each person says.','Lee lo que dice cada persona.')}</p><div class="catalogue-grid">${profiles.map(p=>`<article><h3>${p.name}</h3><p>${text(p.phrase,p.en)}</p></article>`).join('')}</div>
   <div role="group" aria-labelledby="u4-question"><h3 id="u4-question" lang="es">¿Quién es la prima de Mara?</h3><div class="flow-actions">${profiles.slice(1).map((p,i)=>control('u4-person-'+i,'u4-person',p.name,p.name,s.learn===p.name)).join('')}</div></div>

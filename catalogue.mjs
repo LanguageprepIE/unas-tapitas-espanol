@@ -9,7 +9,7 @@ export const courses=[
 export const units=[
  {course:'1st-year',id:'1',title:'Hola y bienvenidos',status:'available',runtime:'unit1',description:['Meet someone new and introduce yourself.','Conoce a alguien y preséntate.']},
  {course:'1st-year',id:'2',title:'El aula',status:'available',runtime:'unit2',sections:['overview','learn','explore','practise','communicate','play'],description:['Help an exchange student get ready for her first morning.','Ayuda a una alumna de intercambio a preparar su primera mañana.']},
- {course:'1st-year',id:'4',title:'Mi gente',status:'partial',runtime:'unit4',sections:['overview','learn','explore'],description:['Meet the people around Mara and explore how to introduce a pet.','Conoce a la gente de Mara y aprende a presentar una mascota.']}
+ {course:'1st-year',id:'4',title:'Mi gente',status:'partial',runtime:'unit4',sections:['overview','learn','explore','practise'],description:['Meet the people around Mara and explore how to introduce a pet.','Conoce a la gente de Mara y aprende a presentar una mascota.']}
 ];
 // Match approved unit metadata to its renderer; placeholders cannot become routes.
 export const unitRuntimes=new Set(['unit1','unit2','unit4']);
@@ -33,7 +33,7 @@ export function parseRoute(hash=''){
  if(p[i]!=='unit'||p.length!==i+3||!sections.includes(p[i+2]))return parent;
  const u=findUnit(course.id,p[i+1],level);
  if(!availableUnit(u)||u.sections&&!u.sections.includes(p[i+2]))return parent;
- if(u.status==='partial'&&!['overview','learn','explore'].includes(p[i+2]))return parent;
+ if(u.status==='partial'&&!u.sections)return parent;
  return {kind:'unit',course:course.id,unit:u.id,section:p[i+2],...(level?{level}:{})};
 }
 export function routeHash(r){return r.kind==='home'?'home':r.kind==='course'?courseHash(r.course,r.level):r.kind==='library'?('library'+(r.resource?'/'+r.resource:'')):unitHash(r.section,r.course,r.unit,r.level);}

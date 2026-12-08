@@ -503,13 +503,13 @@ test('the library opened from Unit 1 navigation offers a return to the original 
  assert(focused);assert.match(h.get('#main').innerHTML,/Notas de Inés/);
 });
 
-test('Unit 4 prototype routes show Learn A and Explore but not unfinished sections',async()=>{
+test('Unit 4 preview exposes only implemented sections',async()=>{
  const h=await harness();
  h.route('course/1st-year');
- assert.match(h.get('#main').innerHTML,/Preview · Learn A–D and Explore/);
+ assert.match(h.get('#main').innerHTML,/Preview · Learn, Explore and reading/);
  for(const mode of ['en','bi','es']){
   h.mode(mode);
-  for(const s of ['overview','learn','explore']){
+  for(const s of ['overview','learn','explore','practise']){
    h.route('course/1st-year/unit/4/'+s);
    const html=h.get('#main').innerHTML;
    assert.match(html,/<h1 lang="es">Mi gente<\/h1>/);
@@ -519,7 +519,7 @@ test('Unit 4 prototype routes show Learn A and Explore but not unfinished sectio
   h.route('course/1st-year/unit/4/learn');
   assert.equal(h.get('#main').innerHTML.includes("Mara&#39;s cousin"),mode!=='es');
  }
- for(const s of ['practise','communicate','play']){
+ for(const s of ['communicate','play']){
   h.route('course/1st-year/unit/4/'+s);
   assert.equal(h.location.hash,'#course/1st-year');
  }
@@ -590,4 +590,37 @@ test('Unit 4 possessives change with number and speaker, not the owner name',asy
  assert.match(h.get('#announcement').textContent,/Es mi perro/);
  click(h,'u4-lab',{value:'articles'}); click(h,'u4-lab',{value:'possessives'});
  assert.match(h.get('#main').innerHTML,/Es el perro de Inés.*Es mi perro/);
+});
+
+test('Unit 4 reading leaves source cards in Spanish, with hints, retries and optional comparison',async()=>{
+ const route='course/1st-year/unit/4/practise';
+ const h=await harness({initialHash:'#'+route});
+ for(const mode of ['en','bi','es']){
+  h.mode(mode);
+  const html=h.get('#main').innerHTML;
+  assert.match(html,/<article lang="es">.*Hay perros y gatos/);
+  assert.match(html,/<article lang="es">.*Vive con una familia de acogida/);
+  assert.doesNotMatch(html,/There are dogs and cats/);
+ }
+ h.mode('en');
+ click(h,'u4-reading-hint',{value:'0'});
+ assert.match(h.get('#announcement').textContent,/sentence with hay/);
+ click(h,'u4-reading-answer',{value:'0:0'});
+ assert.match(h.get('#announcement').textContent,/Reread/);
+ click(h,'u4-reading-answer',{value:'0:1'});
+ assert.match(h.get('#announcement').textContent,/links both animals/);
+ click(h,'u4-reading-answer',{value:'1:2'});
+ assert.match(h.get('#announcement').textContent,/foster family/);
+ assert.doesNotMatch(h.get('#main').innerHTML,/its main purpose is/);
+ click(h,'u4-reading-model',{value:'toggle'});
+ assert.match(h.get('#announcement').textContent,/its main purpose is/);
+ h.document.body.listeners.click({target:{closest:()=>({id:'u4-reading-agreement',dataset:{action:'open-library'}})}});
+ h.route('library/agreement');
+ let focused=false;h.get('#u4-reading-agreement').focus=()=>{focused=true;};
+ h.mode('es');
+ h.route(route);
+ assert.equal(focused,true);
+ assert.match(h.get('#main').innerHTML,/La palabra «y» une/);
+ assert.match(h.get('#main').innerHTML,/A también menciona a Coco/);
+ assert.equal(h.storage.size,0);
 });
