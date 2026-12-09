@@ -1,7 +1,8 @@
+import {careRounds,careResult} from './data/unit4-care.mjs';
 import {courseHash,unitHash} from './catalogue.mjs';
 
 const route=section=>unitHash(section,'1st-year','4');
-const tabs=[['overview','Overview','Inicio'],['learn','Learn','Aprende'],['explore','Explore','Explora'],['practise','Practise','Practica']];
+const tabs=[['overview','Overview','Inicio'],['learn','Learn','Aprende'],['explore','Explore','Explora'],['practise','Practise','Practica'],['communicate','Communicate','Comunica'],['play','Play','Juega']];
 const profiles=[
  {name:'Mara',phrase:'Soy Mara.',en:"I'm Mara."},
  {name:'Inés',phrase:'Soy Inés, la prima de Mara.',en:"I'm Inés, Mara's cousin."},
@@ -47,7 +48,7 @@ export function unit4ReadingFeedback(s,action,value){
  const answer=s.readingAnswers[index];
  return answer===null?null:answer===q.answer?q.ok:q.retry;
 }
-export function newUnit4State(){return {readingAnswers:[null,null],readingHints:[false,false],readingModel:false,scene:'coco',learn:null,learnBlock:'people',lab:'articles',lessonAnswers:{},possessive:{owner:'Mara',number:'one',speaker:'other'},answers:{coco:[null,null],nube:[null,null]}};}
+export function newUnit4State(){return {careChoices:[null,null],careDraft:'',careExample:false,readingAnswers:[null,null],readingHints:[false,false],readingModel:false,scene:'coco',learn:null,learnBlock:'people',lab:'articles',lessonAnswers:{},possessive:{owner:'Mara',number:'one',speaker:'other'},answers:{coco:[null,null],nube:[null,null]}};}
 export function unit4Choice(s,action,value){
  if(action==='u4-block'&&learnMenu.some(([id])=>id===value)){s.learnBlock=value;return true;}
  if(action==='u4-lab'&&labMenu.some(([id])=>id===value)){s.lab=value;return true;}
@@ -55,6 +56,10 @@ export function unit4Choice(s,action,value){
  if(action==='u4-owner'&&['Mara','Inés'].includes(value)){s.possessive.owner=value;return true;}
  if(action==='u4-number'&&['one','two'].includes(value)){s.possessive.number=value;return true;}
  if(action==='u4-speaker'&&['owner','other'].includes(value)){s.possessive.speaker=value;return true;}
+ if(action==='u4-care-example'&&value==='toggle'){s.careExample=!s.careExample;return true;}
+ if(action==='u4-care-choice'&&/^[01]:(ines|teo|luz)$/.test(value)){
+   const [i,id]=value.split(':');s.careChoices[Number(i)]=id;return true;
+ }
  if(action==='u4-reading-model'&&value==='toggle'){s.readingModel=!s.readingModel;return true;}
  if(action==='u4-reading-hint'&&['0','1'].includes(value)){
    const i=Number(value);s.readingHints[i]=!s.readingHints[i];return true;
@@ -90,6 +95,20 @@ export function unit4LessonNote(s){
  const b=learnBlocks[s.learnBlock],answer=s.lessonAnswers[s.learnBlock];
  return b&&answer!==undefined?(answer===b.answer?b.ok:b.retry):null;
 }
+const careNotes={
+ day:['That person is available on a different day. Check lunes or martes.','Esa persona puede otro día. Comprueba si es lunes o martes.'],
+ time:['The day fits, but the time of day does not. Check mañana or tarde.','El día coincide, pero el momento no. Comprueba si es por la mañana o por la tarde.'],
+ tasks:['The day and time fit. Find someone who can do both jobs.','El día y el momento coinciden. Busca a alguien que pueda hacer las dos tareas.'],
+ match:['The day, time and both jobs match.','Coinciden el día, el momento y las dos tareas.']
+};
+export function unit4CareNote(s,index){
+ const round=careRounds[index];
+ return round?careNotes[careResult(round,s.careChoices[index])]??null:null;
+}
+export function editUnit4(s,id,value){
+ if(id!=='u4-care-draft'||typeof value!=='string')return false;
+ s.careDraft=value.slice(0,600);return true;
+}
 export function renderUnit4(section,{state:s,mode,L,T,E}){
  const html=(x)=>E(x);
  const text=(es,en)=>`<strong lang="es">${html(es)}</strong>${mode==='es'?'':`<span lang="en" class="secondary">${html(en)}</span>`}`;
@@ -99,7 +118,29 @@ export function renderUnit4(section,{state:s,mode,L,T,E}){
  const learnNav=()=>menu(learnMenu,s.learnBlock,'u4-block',['Choose a Learn block','Elige un bloque de Learn']);
  const labNav=()=>menu(labMenu,s.lab,'u4-lab',['Choose an Explore activity','Elige una actividad de Explore']);
  let inner;
- if(section==='practise'){
+ if(section==='communicate'||section==='play'){
+  const play=section==='play',index=play?1:0,round=careRounds[index],selection=s.careChoices[index];
+  const note=unit4CareNote(s,index),match=careResult(round,selection)==='match';
+  inner=`<section class="panel" aria-labelledby="u4-care-title"><h2 id="u4-care-title">${play?L('The shift has changed','Ha cambiado el turno'):L('Find someone to care for Coco','Busca a alguien que cuide a Coco')}</h2>
+  <p>${play?L('Find a match for the new notice. A person who was free before might not fit now.','Busca a alguien para el nuevo aviso. Que una persona pudiera antes no significa que pueda ahora.'):L('Read the notice and profiles. Match the day, time and both jobs, then write to the shelter.','Lee el aviso y las fichas. Cruza día, momento y las dos tareas. Después escribe al refugio.')}</p>
+  <article lang="es"><h3>Aviso del refugio ficticio</h3><p>Coco es un perro tranquilo. El <strong>${html(round.day)} por la ${html(round.time)}</strong> necesita un paseo y comida.</p></article>
+  <p>${L('In pairs: one person reads out the notice; the other checks the profiles. Take turns explaining a clue.','En pareja: una persona lee el aviso y la otra revisa las fichas. Turnaos para explicar una pista.')}</p>
+  <div class="catalogue-grid">${round.people.map(p=>`<article lang="es"><h3>${html(p.name)}</h3><p>${html(p.profile)}</p></article>`).join('')}</div>
+  <div role="group" aria-labelledby="u4-care-q"><h3 id="u4-care-q">${L('Who can do both jobs?','¿Quién puede hacer las dos tareas?')}</h3>
+  <div class="flow-actions">${round.people.map(p=>control('u4-care-'+p.id,'u4-care-choice',index+':'+p.id,p.name,p.id===selection)).join('')}</div>
+  ${note?`<p id="u4-care-feedback">${L(...note)}</p>`:''}</div>
+  ${play?(match?`<p>${L('Say why one other person does not fit. Which of the three clues rules them out?','Explica por qué no encaja otra persona. ¿Cuál de las tres pistas la descarta?')}</p>`: ''):`
+   <p>${L('Introduce the person and say why you choose them. Use only the invented names.','Presenta a la persona y explica por qué la eliges. Usa solo los nombres inventados.')}</p>
+   <p><label for="u4-care-draft">${L('Your message to the shelter','Tu mensaje al refugio')}</label></p>
+   <textarea id="u4-care-draft" rows="5" maxlength="600" aria-describedby="u4-care-privacy">${html(s.careDraft)}</textarea>
+   <p class="small" id="u4-care-privacy">${L('Your draft is not graded or stored. Copy it before closing this page.','El borrador no se califica ni se guarda. Cópialo antes de cerrar esta página.')}</p>
+   ${control('u4-care-example','u4-care-example','toggle',L('Show a different example','Ver un ejemplo distinto'),s.careExample)}
+   ${s.careExample?`<p lang="es">«Hola. Dani es el primo de Eva. Es amable. Elijo a Dani porque el jueves por la mañana pasea y alimenta a Max».</p>`:''}
+   <p>${L('Before you finish: did you name the person, describe them, give the time and explain both jobs?','Antes de terminar: ¿has nombrado y descrito a la persona, indicado el momento y explicado las dos tareas?')}</p>
+   <p><a id="u4-care-library" data-action="open-library" href="#library/agreement">${L('Check gender and number','Comprueba el género y el número')}</a></p>
+   <p>${link('play','Try the changed shift','Prueba con el nuevo turno')}</p>`}
+  </section>`;
+ }else if(section==='practise'){
   inner=`<section class="panel" aria-labelledby="u4-reading-title"><h2 id="u4-reading-title">${L('Two ways to talk about adoption','Dos formas de hablar de adopción')}</h2>
   <p>${L('Read both cards in Spanish. Find the clue that helped you answer.','Lee las dos tarjetas en español. Busca la pista que te ayuda a responder.')}</p>
   <p class="small">${L('Two fictional classroom examples, not live notices.','Dos ejemplos inventados para la clase, no avisos reales.')}</p>
@@ -114,7 +155,7 @@ export function renderUnit4(section,{state:s,mode,L,T,E}){
   <p>${L('Which card mainly announces an event, and which mainly introduces one animal?','¿Qué tarjeta se usa sobre todo para anunciar una jornada y cuál para presentar a un animal?')}</p>
   ${control('u4-reading-model','u4-reading-model','toggle',L('Compare with a model','Compara con un modelo'),s.readingModel)}
   ${s.readingModel?`<p>${L(...purposes)}</p>`:''}</div>
-  <p><a id="u4-reading-agreement" data-action="open-library" href="#library/agreement">${L('Help: articles, gender and number','Ayuda: artículos, género y número')}</a></p></section>`;
+  <p><a id="u4-reading-agreement" data-action="open-library" href="#library/agreement">${L('Help: articles, gender and number','Ayuda: artículos, género y número')}</a></p><p>${link('communicate','Choose who looks after Coco','Elige quién cuida a Coco')}</p></section>`;
  }else if(section==='learn'&&s.learnBlock!=='people'){
   const b=learnBlocks[s.learnBlock],note=unit4LessonNote(s);
   inner=`${learnNav()}<section class="panel"><h2>${L(...b.label)}</h2><p>${L(...b.intro)}</p>

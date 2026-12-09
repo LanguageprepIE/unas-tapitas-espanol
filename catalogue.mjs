@@ -9,7 +9,7 @@ export const courses=[
 export const units=[
  {course:'1st-year',id:'1',title:'Hola y bienvenidos',status:'available',runtime:'unit1',description:['Meet someone new and introduce yourself.','Conoce a alguien y preséntate.']},
  {course:'1st-year',id:'2',title:'El aula',status:'available',runtime:'unit2',sections:['overview','learn','explore','practise','communicate','play'],description:['Help an exchange student get ready for her first morning.','Ayuda a una alumna de intercambio a preparar su primera mañana.']},
- {course:'1st-year',id:'4',title:'Mi gente',status:'partial',runtime:'unit4',sections:['overview','learn','explore','practise'],description:['Meet the people around Mara and explore how to introduce a pet.','Conoce a la gente de Mara y aprende a presentar una mascota.']}
+ {course:'1st-year',id:'4',title:'Mi gente',status:'partial',runtime:'unit4',sections:['overview','learn','explore','practise','communicate','play'],description:['Meet the people around Mara and explore how to introduce a pet.','Conoce a la gente de Mara y aprende a presentar una mascota.']}
 ];
 // Match approved unit metadata to its renderer; placeholders cannot become routes.
 export const unitRuntimes=new Set(['unit1','unit2','unit4']);

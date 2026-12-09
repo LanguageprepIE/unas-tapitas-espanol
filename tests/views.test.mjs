@@ -506,10 +506,10 @@ test('the library opened from Unit 1 navigation offers a return to the original 
 test('Unit 4 preview exposes only implemented sections',async()=>{
  const h=await harness();
  h.route('course/1st-year');
- assert.match(h.get('#main').innerHTML,/Preview · Learn, Explore and reading/);
+ assert.match(h.get('#main').innerHTML,/Preview · Reading and care mission/);
  for(const mode of ['en','bi','es']){
   h.mode(mode);
-  for(const s of ['overview','learn','explore','practise']){
+  for(const s of ['overview','learn','explore','practise','communicate','play']){
    h.route('course/1st-year/unit/4/'+s);
    const html=h.get('#main').innerHTML;
    assert.match(html,/<h1 lang="es">Mi gente<\/h1>/);
@@ -519,7 +519,7 @@ test('Unit 4 preview exposes only implemented sections',async()=>{
   h.route('course/1st-year/unit/4/learn');
   assert.equal(h.get('#main').innerHTML.includes("Mara&#39;s cousin"),mode!=='es');
  }
- for(const s of ['communicate','play']){
+ for(const s of ['grammar','listening']){
   h.route('course/1st-year/unit/4/'+s);
   assert.equal(h.location.hash,'#course/1st-year');
  }
@@ -622,5 +622,28 @@ test('Unit 4 reading leaves source cards in Spanish, with hints, retries and opt
  assert.equal(focused,true);
  assert.match(h.get('#main').innerHTML,/La palabra «y» une/);
  assert.match(h.get('#main').innerHTML,/A también menciona a Coco/);
+ assert.equal(h.storage.size,0);
+});
+
+test('Unit 4 care mission and changed shift have distinct choices and feedback',async()=>{
+ const h=await harness({initialHash:'#course/1st-year/unit/4/communicate'});
+ assert.doesNotMatch(h.get('#main').innerHTML,/Dani es el primo/);
+ click(h,'u4-care-choice',{value:'0:teo'});
+ assert.match(h.get('#announcement').textContent,/time of day/);
+ click(h,'u4-care-choice',{value:'0:luz'});
+ assert.match(h.get('#announcement').textContent,/both jobs/);
+ click(h,'u4-care-choice',{value:'0:ines'});
+ assert.match(h.get('#announcement').textContent,/both jobs match/);
+ h.get('#main').listeners.input({target:{id:'u4-care-draft',value:'Hola <prueba>'}});
+ click(h,'u4-care-example',{value:'toggle'});
+ assert.match(h.get('#main').innerHTML,/Dani es el primo/);
+ assert.match(h.get('#main').innerHTML,/Hola &lt;prueba&gt;/);
+ h.route('course/1st-year/unit/4/play');
+ click(h,'u4-care-choice',{value:'1:luz'});
+ assert.match(h.get('#announcement').textContent,/different day/);
+ click(h,'u4-care-choice',{value:'1:teo'});
+ assert.match(h.get('#announcement').textContent,/both jobs match/);
+ h.route('course/1st-year/unit/4/communicate');
+ assert.match(h.get('#main').innerHTML,/Hola &lt;prueba&gt;/);
  assert.equal(h.storage.size,0);
 });
