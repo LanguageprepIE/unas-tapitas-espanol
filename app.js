@@ -1,4 +1,4 @@
-import {newUnit4State,renderUnit4,unit4Choice,unit4Feedback,unit4LessonNote,unit4Possession,unit4ReadingFeedback,unit4CareNote,editUnit4} from './unit4.mjs';
+import {newUnit4State,renderUnit4,unit4Choice,unit4Feedback,unit4LessonNote,unit4Possession,unit4ReadingFeedback,unit4CareNote,editUnit4,unit4NubeFeedback} from './unit4.mjs';
 import {referenceById} from './data/library.mjs';
 import {newAula,aulaUI,aulaSections,aulaTabs,inlineLabel,aulaHash,resourceHash,updateAula,editAula} from './el-aula.mjs';
 import {courses,units,findCourse,findUnit,availableUnit,courseHash,unitHash,parseRoute,routeHash} from './catalogue.mjs';
@@ -185,6 +185,8 @@ function onAction(e){const b=e.target.closest('[data-action]');if(!b)return;cons
    const i=Number(b.dataset.value.split(':')[0]),feedback=unit4Feedback(unit4State)[i];
    const sentence=document.getElementById('u4-sentence-'+i)?.textContent;
    if(feedback&&sentence)announce(...feedback.map(note=>sentence+' '+note));
+  }else if(action==='u4-nube-answer'){
+   const note=unit4NubeFeedback(unit4State,b.dataset.value);if(note)announce(...note);
   }else if(action==='u4-care-choice'){
    const note=unit4CareNote(unit4State,Number(b.dataset.value.split(':')[0]));if(note)announce(...note);
   }else if(action.startsWith('u4-reading-')){

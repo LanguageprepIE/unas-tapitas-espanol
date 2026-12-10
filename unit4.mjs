@@ -1,3 +1,4 @@
+import {nubeDialogue,nubeQuestions} from './data/unit4-listening.mjs';
 import {careRounds,careResult} from './data/unit4-care.mjs';
 import {courseHash,unitHash} from './catalogue.mjs';
 
@@ -19,6 +20,7 @@ const learnBlocks={
  ['Yo cuido a Coco. Tú cuidas a Coco. Inés cuida a Coco.','I look after Coco. You look after Coco. Inés looks after Coco.'],['Teo alimenta a Coco. Luz ayuda a Mara.','Teo feeds Coco. Luz helps Mara.'],['Mara pasea a Coco.','Mara takes Coco for a walk.']],question:'Mara dice: «Yo ___ a Coco por la tarde». ¿Qué forma va en el hueco?',options:['paseas','pasea','paseo'],answer:2,ok:['Paseo has the -o ending for yo.','Paseo termina en -o porque la persona es yo.'],retry:['Look at yo. Which form ends in -o?','Fíjate en yo. ¿Qué forma termina en -o?']}
 };
 const learnMenu=[['people','A · People','A · Mi gente'],...Object.entries(learnBlocks).map(([k,b])=>[k,...b.label])];
+const practiceMenu=[['reading','Adoption reading','Lectura de adopción'],['nube','Nube: guided listening','Nube: escucha guiada']];
 const labMenu=[['articles','Articles','Artículos'],['possessives','Possessives','Posesivos']];
 
 const scenes={
@@ -48,7 +50,7 @@ export function unit4ReadingFeedback(s,action,value){
  const answer=s.readingAnswers[index];
  return answer===null?null:answer===q.answer?q.ok:q.retry;
 }
-export function newUnit4State(){return {careChoices:[null,null],careDraft:'',careExample:false,readingAnswers:[null,null],readingHints:[false,false],readingModel:false,scene:'coco',learn:null,learnBlock:'people',lab:'articles',lessonAnswers:{},possessive:{owner:'Mara',number:'one',speaker:'other'},answers:{coco:[null,null],nube:[null,null]}};}
+export function newUnit4State(){return {practiceView:'reading',nubeAnswers:{},nubeTranscript:false,careChoices:[null,null],careDraft:'',careExample:false,readingAnswers:[null,null],readingHints:[false,false],readingModel:false,scene:'coco',learn:null,learnBlock:'people',lab:'articles',lessonAnswers:{},possessive:{owner:'Mara',number:'one',speaker:'other'},answers:{coco:[null,null],nube:[null,null]}};}
 export function unit4Choice(s,action,value){
  if(action==='u4-block'&&learnMenu.some(([id])=>id===value)){s.learnBlock=value;return true;}
  if(action==='u4-lab'&&labMenu.some(([id])=>id===value)){s.lab=value;return true;}
@@ -56,6 +58,11 @@ export function unit4Choice(s,action,value){
  if(action==='u4-owner'&&['Mara','Inés'].includes(value)){s.possessive.owner=value;return true;}
  if(action==='u4-number'&&['one','two'].includes(value)){s.possessive.number=value;return true;}
  if(action==='u4-speaker'&&['owner','other'].includes(value)){s.possessive.speaker=value;return true;}
+ if(action==='u4-practice'&&practiceMenu.some(([id])=>id===value)){s.practiceView=value;return true;}
+ if(action==='u4-nube-transcript'&&value==='toggle'){s.nubeTranscript=!s.nubeTranscript;return true;}
+ if(action==='u4-nube-answer'&&/^(animal|ines|teo):[012]$/.test(value)){
+   const [id,choice]=value.split(':');s.nubeAnswers[id]=Number(choice);return true;
+ }
  if(action==='u4-care-example'&&value==='toggle'){s.careExample=!s.careExample;return true;}
  if(action==='u4-care-choice'&&/^[01]:(ines|teo|luz)$/.test(value)){
    const [i,id]=value.split(':');s.careChoices[Number(i)]=id;return true;
@@ -109,6 +116,10 @@ export function editUnit4(s,id,value){
  if(id!=='u4-care-draft'||typeof value!=='string')return false;
  s.careDraft=value.slice(0,600);return true;
 }
+export function unit4NubeFeedback(s,value){
+ const id=value.split(':')[0],q=nubeQuestions.find(x=>x.id===id);
+ return !q||s.nubeAnswers[id]===undefined?null:s.nubeAnswers[id]===q.correct?q.ok:q.retry;
+}
 export function renderUnit4(section,{state:s,mode,L,T,E}){
  const html=(x)=>E(x);
  const text=(es,en)=>`<strong lang="es">${html(es)}</strong>${mode==='es'?'':`<span lang="en" class="secondary">${html(en)}</span>`}`;
@@ -140,6 +151,20 @@ export function renderUnit4(section,{state:s,mode,L,T,E}){
    <p><a id="u4-care-library" data-action="open-library" href="#library/agreement">${L('Check gender and number','Comprueba el género y el número')}</a></p>
    <p>${link('play','Try the changed shift','Prueba con el nuevo turno')}</p>`}
   </section>`;
+ }else if(section==='practise'&&s.practiceView==='nube'){
+  const group=(q,i)=>{
+   const note=unit4NubeFeedback(s,q.id);
+   return `<div role="group" aria-labelledby="u4-nube-q-${q.id}"><h4 id="u4-nube-q-${q.id}">${i}. ${L(...q.prompt)}</h4><div class="flow-actions">
+   ${q.options.map((o,j)=>control('u4-nube-'+q.id+'-'+j,'u4-nube-answer',q.id+':'+j,`<span lang="es">${html(o)}</span>`,s.nubeAnswers[q.id]===j)).join('')}</div>
+   ${note?`<p id="u4-nube-feedback-${q.id}">${L(...note)}</p>`:''}</div>`;
+  };
+  inner=`<section class="panel" aria-labelledby="u4-nube-title"><h2 id="u4-nube-title">${L('Who looks after Nube?','¿Quién cuida a Nube?')}</h2>
+  <p>${L('For this preview, ask your teacher or a partner to read the dialogue. If you are working alone, open the transcript and use it as a reading activity.','En este avance, pídele al profesor o a otra persona que lea el diálogo. Si trabajas por tu cuenta, abre la transcripción y úsala como lectura.')}</p>
+  <h3>${L('First listen: identify the animal','Primera escucha: identifica al animal')}</h3>${group(nubeQuestions[0],1)}
+  <h3>${L('Second listen: match the person and the task','Segunda escucha: relaciona a cada persona con su tarea')}</h3>${nubeQuestions.slice(1).map((q,i)=>group(q,i+2)).join('')}
+  <p>${control('u4-nube-transcript','u4-nube-transcript','toggle',s.nubeTranscript?L('Hide the transcript','Oculta la transcripción'):L('Read the transcript','Lee la transcripción'),s.nubeTranscript)}</p>
+  ${s.nubeTranscript?`<div lang="es" id="u4-nube-script">${nubeDialogue.map(([speaker,line])=>`<p><strong>${html(speaker)}:</strong> ${html(line)}</p>`).join('')}</div>`:''}
+  <p>${link('communicate','Use these clues to choose who looks after Coco','Usa estas pistas para elegir quién cuida a Coco')}</p></section>`;
  }else if(section==='practise'){
   inner=`<section class="panel" aria-labelledby="u4-reading-title"><h2 id="u4-reading-title">${L('Two ways to talk about adoption','Dos formas de hablar de adopción')}</h2>
   <p>${L('Read both cards in Spanish. Find the clue that helped you answer.','Lee las dos tarjetas en español. Busca la pista que te ayuda a responder.')}</p>
@@ -192,5 +217,6 @@ export function renderUnit4(section,{state:s,mode,L,T,E}){
  return `<div class="page"><div class="breadcrumb"><a href="#${courseHash('1st-year')}">1st Year</a> / <span lang="es">Mi gente</span></div>
  <nav class="step-nav" aria-label="${html(T('Unit 4 sections','Secciones de la Unidad 4'))}">${tabs.map(([id,en,es])=>`<a href="#${route(id)}"${id===section?' aria-current="page"':''}>${L(en,es)}</a>`).join('')}</nav>
  <div class="section-title"><p class="eyebrow">${L('Unit 4 · Prototype','Unidad 4 · Prototipo')}</p><h1 lang="es">Mi gente</h1></div>
+ ${section==='practise'?menu(practiceMenu,s.practiceView,'u4-practice',['Choose a Practise activity','Elige una actividad de Practise']):''}
  ${inner}</div>`;
 }

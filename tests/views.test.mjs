@@ -647,3 +647,29 @@ test('Unit 4 care mission and changed shift have distinct choices and feedback',
  assert.match(h.get('#main').innerHTML,/Hola &lt;prueba&gt;/);
  assert.equal(h.storage.size,0);
 });
+
+test('Unit 4 Nube practice has two passes, optional transcript, and explanatory retries',async()=>{
+ const route='course/1st-year/unit/4/practise';
+ const h=await harness({initialHash:'#'+route});
+ click(h,'u4-practice',{value:'nube'});
+ assert.match(h.get('#main').innerHTML,/First listen.*identify the animal/);
+ assert.doesNotMatch(h.get('#main').innerHTML,/id="u4-nube-script"|<audio/);
+ click(h,'u4-nube-answer',{value:'animal:0'});
+ assert.match(h.get('#announcement').textContent,/first sentence/);
+ click(h,'u4-nube-answer',{value:'animal:1'});
+ assert.match(h.get('#announcement').textContent,/cat is called Nube/);
+ click(h,'u4-nube-answer',{value:'ines:2'});
+ assert.match(h.get('#announcement').textContent,/yo cuido a Nube/);
+ click(h,'u4-nube-answer',{value:'teo:0'});
+ assert.match(h.get('#announcement').textContent,/por la mañana/);
+ click(h,'u4-nube-transcript',{value:'toggle'});
+ assert.match(h.get('#main').innerHTML,/id="u4-nube-script".*Se llama Nube/);
+ h.mode('es');
+ assert.match(h.get('#main').innerHTML,/Segunda escucha/);
+ assert.match(h.get('#main').innerHTML,/id="u4-nube-teo-0"[^>]*aria-pressed="true"/);
+ click(h,'u4-nube-transcript',{value:'toggle'});
+ assert.doesNotMatch(h.get('#main').innerHTML,/id="u4-nube-script"/);
+ click(h,'u4-practice',{value:'reading'});
+ assert.match(h.get('#main').innerHTML,/Jornada de adopción en Quito/);
+ assert.equal(h.storage.size,0);
+});
