@@ -41,8 +41,8 @@ Optional fictional roles: Lara likes music and dancing, not basketball; Dani lik
 **0–7 min:** recuperar **juego / tocar / escuchar / me gusta(n)**. Corregir «Me gustan jugar al fútbol» y decidir por qué suena diferente de «Me gustan los partidos».
 **7–17 min:** lectura C. Distinguir lugar, hora, equipamiento y regla. Preguntar qué datos están explícitos; el alumnado busca evidencia en vez de traducir todo.
 **17–27 min:** escucha guiada D. El profesor lee el diálogo sin proyectar el texto. Primera escucha: qué opciones se mencionan. Segunda: por qué descartan una; anotar la pista exacta. Después, permitir otra escucha o consulta de transcripción como apoyo. Propuesta de audio posterior: dos voces naturales y posibilidad de repetición; no requiere grabación ni reproductor para esta clase.
-**27–43 min:** negociación E. Parejas con información dividida. No mostrar tarjetas mutuamente. Elegir únicamente un plan que cumpla ambas restricciones y señalar qué cambiaría con una condición distinta. Versión individual: entregar A y B y pedir un mensaje de propuesta y una respuesta.
-**43–50 min:** correo o nota de dos frases, seguido de una reflexión opcional. Se puede guardar en carpeta del centro, no subirla a Tapitas. Es práctica para el portfolio, no una CBA por sí sola.
+**27–43 min:** negociación E. 2 min para leer la tarjeta, 3 para preparar preguntas, 5 para intercambiar pistas y acordar un plan, 3 para renegociar tras el cambio y 3 para comparar las decisiones. Son tiempos orientativos, no un temporizador.
+**43–50 min:** nota de dos frases a otra pareja: comunicar el plan revisado con hora y lugar, y explicar qué dato os hizo cambiar. Reflexión opcional: ¿qué pregunta te ayudó a decidir? Es práctica para el portfolio, no una CBA por sí sola.
 
 ### C · Anuncios ficticios
 **Clubes del viernes / Friday clubs**
@@ -65,16 +65,35 @@ Optional fictional roles: Lara likes music and dancing, not basketball; Dani lik
 
 **A la primera:** Which clubs do you hear? **A la segunda:** Why can't Alba go to basketball? Why don't they choose music? Where do they meet? No penalizar una respuesta en inglés en esta práctica de comprensión.
 
-### E · Tarjetas independientes (recortar)
-- **A:** Te gusta el baloncesto y bailar. Tienes zapatillas. El viernes no puedes hasta las **13:10**.
-- **B:** Te gusta escuchar música y bailar. No tienes **auriculares**. Puedes a las 13:00 y a las 13:10.
+### E · Clubes del viernes: una decisión y un cambio
 
-Dos turnos mínimos por persona: pregunta + respuesta; propuesta + motivo. Cuando lleguéis a un acuerdo, decidle a otra pareja **qué**, **dónde**, **a qué hora** y **por qué**. Extensión: «Si el baile se cancela, ¿qué tendría que cambiar para que los dos pudierais ir a otra actividad?».
+**Keep your card hidden. Ask about times and equipment. Agree on a club both can attend and explain why the other two do not work.**  
+**No enseñéis vuestra tarjeta. Preguntad por las horas y el material. Elegid un club al que podáis ir los dos y explicad por qué no podéis ir a los otros dos.**
+
+Usad los anuncios de C. Entregad las tarjetas por separado:
+
+- **A:** El viernes solo puedo a las 13:00. Tengo zapatillas y auriculares. Me gusta jugar al baloncesto.
+- **B:** El viernes puedo a las 13:00 y a las 13:10. Tengo zapatillas, pero no tengo auriculares. Me gusta escuchar música.
+
+**Help if needed / Ayuda opcional:** ¿Puedes a las ___? ¿Tienes ___? Sí, puedo. / No, no puedo. Tengo ___. / No tengo ___. Practicad una pregunta con un dato que no esté en las tarjetas: «¿Puedes a las doce?» / «No, no puedo». Las ayudas no cambian la tarea: cada persona pregunta, responde y aporta una propuesta o un motivo.
+
+| Club | ¿Podemos ir los dos? | ¿Qué pista lo demuestra? |
+| --- | --- | --- |
+| Baloncesto | | |
+| Música | | |
+| Baile | | |
+
+**Cambio (solo para A, después de justificar el primer plan):** «Ya no puedo a las 13:00. Ahora solo puedo a las 13:10». A cuenta el cambio sin enseñar su tarjeta. Acordad un plan nuevo. Decidle a otra pareja **qué**, **dónde**, **a qué hora** y **por qué ha cambiado**.
+
+**Trabajo individual:** Lee A y B. Escribe una propuesta con dos razones de descarte. Después, abre la tarjeta del cambio y escribe la respuesta de B y el plan revisado. Es práctica escrita, no una evaluación de interacción oral.
+
+**Si termináis y ya habéis explicado las dos decisiones:** «B ha conseguido auriculares. El club de baile se cancela». A sigue pudiendo solo a las 13:10. ¿Qué podéis hacer ahora? Enviad a otra pareja un mensaje con el plan y un motivo.
 
 ## Clave y comprobación (solo profesorado)
 - A: baloncesto; Inés («Me gusta bailar»); no, le gusta el deporte pero no dice que juegue; no como primera opción, a Inés le gusta y a Leo no.
 - C: música y baile; biblioteca + auriculares; baile. D: baloncesto, música y baile; no puede a la una; no tiene auriculares; gimnasio.
-- E: baile a las 13:10 en el gimnasio; los dos tienen disponibilidad y no se necesita material. Si se cancela, deben explicitar un cambio viable: p. ej., conseguir auriculares para música o resolver el impedimento horario para baloncesto. Evitar inventar requisitos de los clubes.
+- E: primero baloncesto, 13:00, pista. Ambos tienen zapatillas; A no puede a las 13:10, así que no puede ir ni a baile ni a música, y B tampoco tiene auriculares para música. Tras el cambio, baile, 13:10, gimnasio: baloncesto queda demasiado temprano y B sigue sin auriculares. Extensión: música, 13:10, biblioteca. Modelo de salida: «Ahora elegimos baile porque solo podemos ir juntos a las 13:10 y no necesitamos material. Nos vemos en el gimnasio».
+- Pilotaje: anotar aproximadamente cuándo las parejas dan las dos razones y si justifican el cambio después de escuchar la información nueva. No contar solo cuántas parejas eligen un club. Si eligen sin explicar, reforzar el intercambio de pistas; si explican pronto, usar la extensión.
 - Antes de pasar a la web, verificar: enunciados ES/EN sin traducir el texto evaluado; al menos una pregunta abierta; corrección con pista y reintento; contraste visual y foco; alternativa en papel; ningún dato del alumnado. No presentar el juego o la grabación a solas como prueba de interacción espontánea.
 
 ## Reutilización y pendientes
