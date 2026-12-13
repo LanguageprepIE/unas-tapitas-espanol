@@ -1,4 +1,5 @@
-// Reviewed runtime content mirrors docs/unit4/paquete-inicial.md. No recording yet.
+// Enable the relative path only after the final local MP3 has been verified.
+export const nubeRecording=null;
 export const nubeDialogue = [
  ['Mara','Tengo una gata. Se llama Nube.'],
  ['Inés','Soy Inés, la prima de Mara. El lunes por la tarde cuido a Nube.'],

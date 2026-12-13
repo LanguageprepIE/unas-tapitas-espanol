@@ -1,4 +1,4 @@
-import {nubeDialogue,nubeQuestions} from './data/unit4-listening.mjs';
+import {nubeDialogue,nubeQuestions,nubeRecording} from './data/unit4-listening.mjs';
 import {careRounds,careResult} from './data/unit4-care.mjs';
 import {courseHash,unitHash} from './catalogue.mjs';
 
@@ -120,7 +120,7 @@ export function unit4NubeFeedback(s,value){
  const id=value.split(':')[0],q=nubeQuestions.find(x=>x.id===id);
  return !q||s.nubeAnswers[id]===undefined?null:s.nubeAnswers[id]===q.correct?q.ok:q.retry;
 }
-export function renderUnit4(section,{state:s,mode,L,T,E}){
+export function renderUnit4(section,{state:s,mode,L,T,E,recording=nubeRecording}){
  const html=(x)=>E(x);
  const text=(es,en)=>`<strong lang="es">${html(es)}</strong>${mode==='es'?'':`<span lang="en" class="secondary">${html(en)}</span>`}`;
  const link=(to,en,es)=>`<a href="#${route(to)}">${L(en,es)}</a>`;
@@ -159,7 +159,9 @@ export function renderUnit4(section,{state:s,mode,L,T,E}){
    ${note?`<p id="u4-nube-feedback-${q.id}">${L(...note)}</p>`:''}</div>`;
   };
   inner=`<section class="panel" aria-labelledby="u4-nube-title"><h2 id="u4-nube-title">${L('Who looks after Nube?','¿Quién cuida a Nube?')}</h2>
-  <p>${L('For this preview, ask your teacher or a partner to read the dialogue. If you are working alone, open the transcript and use it as a reading activity.','En este avance, pídele al profesor o a otra persona que lea el diálogo. Si trabajas por tu cuenta, abre la transcripción y úsala como lectura.')}</p>
+  ${recording?`<p>${L('Play the dialogue twice. You can pause, replay or change the speed.','Escucha el diálogo dos veces. Puedes parar, repetir o cambiar la velocidad.')}</p>
+  <audio id="u4-nube-audio" data-listening="u4-nube" controls preload="metadata" src="${html(recording)}" aria-labelledby="u4-nube-title"></audio>
+  <p id="u4-nube-audio-error" role="status" hidden>${L('The recording did not load. Ask someone to read it, or use the transcript as a reading activity.','No se ha cargado el audio. Pídele a alguien que lea el diálogo o usa la transcripción como actividad de lectura.')}</p>`:`  <p>${L('For this preview, ask your teacher or a partner to read the dialogue. If you are working alone, open the transcript and use it as a reading activity.','En este avance, pídele al profesor o a otra persona que lea el diálogo. Si trabajas por tu cuenta, abre la transcripción y úsala como lectura.')}</p>`}
   <h3>${L('First listen: identify the animal','Primera escucha: identifica al animal')}</h3>${group(nubeQuestions[0],1)}
   <h3>${L('Second listen: match the person and the task','Segunda escucha: relaciona a cada persona con su tarea')}</h3>${nubeQuestions.slice(1).map((q,i)=>group(q,i+2)).join('')}
   <p>${control('u4-nube-transcript','u4-nube-transcript','toggle',s.nubeTranscript?L('Hide the transcript','Oculta la transcripción'):L('Read the transcript','Lee la transcripción'),s.nubeTranscript)}</p>
