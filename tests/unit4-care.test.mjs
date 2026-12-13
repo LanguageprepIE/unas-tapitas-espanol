@@ -26,3 +26,18 @@ test('Nube offers the shared audio controls only when the verified recording is 
  assert.match(enabled,/u4-nube-audio-error" role="status" hidden/);
  assert.doesNotMatch(enabled,/id="u4-nube-script"|For this preview/);
 });
+
+test('each Learn model matches a teaching example and adds only its own optional player',async()=>{
+ const {renderUnit4,newUnit4State}=await import('../unit4.mjs');
+ const {unit4Models}=await import('../data/unit4-listening.mjs');
+ const models=Object.fromEntries(Object.entries(unit4Models).map(([id,m])=>[id,{...m,recording:'assets/audio/unit4/model-'+id+'.mp3'}]));
+ const state=newUnit4State(),L=(en)=>en,T=L,E=String;
+ for(const id of Object.keys(models)){
+  state.learnBlock=id;
+  const html=renderUnit4('learn',{state,mode:'en',L,T,E,models});
+  assert.equal((html.match(/<audio /g)??[]).length,1,id);
+  assert(html.includes('Pronunciation model: '+models[id].text));
+  assert(html.includes('model-'+id+'.mp3'));
+  assert.doesNotMatch(renderUnit4('learn',{state,mode:'en',L,T,E,models:{}}),/<audio /);
+ }
+});

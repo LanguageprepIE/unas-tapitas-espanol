@@ -12,3 +12,15 @@ La práctica incluye una modalidad de lectura en voz alta. El MP3 final no está
 ## Preparación del 13 de diciembre
 - El conector localizó a Laura López y María Díaz. La estimación sin cargo de cuatro intervenciones (una toma por intervención con Multilingual v2) devuelve unas 85,7 unidades de crédito del conector. No equivale al saldo de la cuenta ni confirma que el uso esté incluido. No se generó ni se gastó nada.
 - El modo grabado ya utiliza el reproductor nativo, el selector compartido y el aviso con alternativa de lectura. Sin el máster se mantiene el modo de lectura en voz alta. Para activarlo, incorporar assets/audio/unit4/nube.mp3 y asignar ese valor a nubeRecording; la compilación rechaza una ruta ajena, un archivo ausente o vacío. Verificar de oído el máster y probar el flujo con el archivo real antes de considerarlo listo.
+
+## Modelos de pronunciación independientes
+Separar la escucha de comprensión de los cuatro modelos que acompañan ejemplos ya escritos en Learn A–D. Total: 149 caracteres de guion, sin etiquetas. Revisar voz, coste real y saldo incluido antes de generar.
+
+| Bloque | Archivo bajo assets/audio/unit4/ | Guion exacto |
+| --- | --- | --- |
+| A · Mi gente | model-people.mp3 | Soy Inés, la prima de Mara. |
+| B · Las mascotas | model-pets.mp3 | Hay una gata. La gata se llama Nube. |
+| C · ¿De quién es? | model-possession.mp3 | Es el perro de Mara. Es su perro. |
+| D · Cuidamos a Coco | model-care.mp3 | Yo cuido a Coco. Tú cuidas a Coco. Inés cuida a Coco. |
+
+El modelo de B no es un recorte del diálogo: cambia «Tengo» por «Hay» y vuelve a nombrar a la gata. Para A, no se debe recortar con pérdida de naturalidad ni reciclar una toma sin verificar. La web no muestra los reproductores de modelo hasta asignar los archivos verificados en unit4Models. Con los MP3 reales: prueba de oído, decodificación, 0,80× inicial y 1×, repetición y Safari/iPad; los modelos no sustituyen el diálogo completo.

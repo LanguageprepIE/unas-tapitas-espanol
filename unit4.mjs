@@ -1,4 +1,4 @@
-import {nubeDialogue,nubeQuestions,nubeRecording} from './data/unit4-listening.mjs';
+import {nubeDialogue,nubeQuestions,nubeRecording,unit4Models} from './data/unit4-listening.mjs';
 import {careRounds,careResult} from './data/unit4-care.mjs';
 import {courseHash,unitHash} from './catalogue.mjs';
 
@@ -120,12 +120,18 @@ export function unit4NubeFeedback(s,value){
  const id=value.split(':')[0],q=nubeQuestions.find(x=>x.id===id);
  return !q||s.nubeAnswers[id]===undefined?null:s.nubeAnswers[id]===q.correct?q.ok:q.retry;
 }
-export function renderUnit4(section,{state:s,mode,L,T,E,recording=nubeRecording}){
+export function renderUnit4(section,{state:s,mode,L,T,E,recording=nubeRecording,models=unit4Models}){
  const html=(x)=>E(x);
  const text=(es,en)=>`<strong lang="es">${html(es)}</strong>${mode==='es'?'':`<span lang="en" class="secondary">${html(en)}</span>`}`;
  const link=(to,en,es)=>`<a href="#${route(to)}">${L(en,es)}</a>`;
  const control=(id,action,value,label,selected)=>`<button id="${id}" type="button" class="${selected?'primary':'ghost'}" data-action="${action}" data-value="${html(value)}" aria-pressed="${selected}">${label}</button>`;
  const menu=(items,current,action,label)=>`<div class="flow-actions" role="group" aria-label="${html(T(...label))}">${items.map(([id,en,es])=>control(action+'-'+id,action,id,L(en,es),id===current)).join('')}</div>`;
+ const modelPlayer=(block,example)=>{
+  const model=models[block];
+  if(!model?.recording||model.text!==example)return '';
+  const id='u4-model-'+block;
+  return `<audio id="${id}" data-u4-model controls preload="metadata" src="${html(model.recording)}" aria-label="${html(T('Pronunciation model: ','Modelo de pronunciación: ')+example)}"></audio><p id="${id}-error" role="status" hidden>${L('The recording did not load. The example is still available to read.','No se ha cargado el audio. Puedes leer el ejemplo.')}</p>`;
+ };
  const learnNav=()=>menu(learnMenu,s.learnBlock,'u4-block',['Choose a Learn block','Elige un bloque de Learn']);
  const labNav=()=>menu(labMenu,s.lab,'u4-lab',['Choose an Explore activity','Elige una actividad de Explore']);
  let inner;
@@ -186,11 +192,11 @@ export function renderUnit4(section,{state:s,mode,L,T,E,recording=nubeRecording}
  }else if(section==='learn'&&s.learnBlock!=='people'){
   const b=learnBlocks[s.learnBlock],note=unit4LessonNote(s);
   inner=`${learnNav()}<section class="panel"><h2>${L(...b.label)}</h2><p>${L(...b.intro)}</p>
-  <ul class="examples">${b.examples.map(([es,en])=>`<li>${text(es,en)}</li>`).join('')}</ul>
+  <ul class="examples">${b.examples.map(([es,en])=>`<li>${text(es,en)}${modelPlayer(s.learnBlock,es)}</li>`).join('')}</ul>
   <div role="group" aria-labelledby="u4-block-question"><h3 id="u4-block-question" lang="es">${html(b.question)}</h3><div class="flow-actions">${b.options.map((o,i)=>control('u4-learn-answer-'+i,'u4-learn-answer',String(i),`<span lang="es">${html(o)}</span>`,s.lessonAnswers[s.learnBlock]===i)).join('')}</div></div>
   <p>${note?L(...note):''}</p><p>${link('explore','Take the pattern to Explore','Prueba la estructura en Explore')}</p>${s.learnBlock==='pets'?`<p>${link('practise','Read two adoption cards','Lee dos tarjetas de adopción')}</p>`:''}</section>`;
  }else if(section==='learn'){
-  inner=`${learnNav()}<section class="panel" aria-labelledby="u4-people"><h2 id="u4-people">${L("Mara’s people","La gente de Mara")}</h2><p>${L('Read what each person says.','Lee lo que dice cada persona.')}</p><div class="catalogue-grid">${profiles.map(p=>`<article><h3>${p.name}</h3><p>${text(p.phrase,p.en)}</p></article>`).join('')}</div>
+  inner=`${learnNav()}<section class="panel" aria-labelledby="u4-people"><h2 id="u4-people">${L("Mara’s people","La gente de Mara")}</h2><p>${L('Read what each person says.','Lee lo que dice cada persona.')}</p><div class="catalogue-grid">${profiles.map(p=>`<article><h3>${p.name}</h3><p>${text(p.phrase,p.en)}</p>${modelPlayer('people',p.phrase)}</article>`).join('')}</div>
   <div role="group" aria-labelledby="u4-question"><h3 id="u4-question" lang="es">¿Quién es la prima de Mara?</h3><div class="flow-actions">${profiles.slice(1).map((p,i)=>control('u4-person-'+i,'u4-person',p.name,p.name,s.learn===p.name)).join('')}</div></div>
   <p id="u4-note">${s.learn===null?'':s.learn==='Inés'?L('Yes. Inés says “la prima de Mara”.','Sí. Inés dice «la prima de Mara».'):L('Read the cards again. Look for “la prima”.','Vuelve a leer las fichas. Busca «la prima».')}</p>
   <p>${link('explore','Explore articles with Coco and Nube','Explora los artículos con Coco y Nube')}</p></section>`;
