@@ -59,7 +59,61 @@ En pareja, A solo tiene el plano S y B solo recibe el mensaje «Estoy en la entr
 
 ## Play · ahora cambia la pista
 
-La visita llega a la vivienda D: la cocina, no el baño, queda enfrente de la entrada; la mochila sigue en el salón pero pasa a estar **encima** de la mesa. Elige cuál de dos indicaciones necesita corregirse y explica por qué. Para ampliar, encarga a otra pareja una nota con la posición de dos objetos diferentes. El acierto requiere comprobar la nueva evidencia, no memorizar S.
+**Consigna (EN):** The visitor is now in home D. Read the two notes about the backpack. Keep the one that is still true and rewrite the one that has changed. Then answer the separate question about the entrance.
+**Consigna (ES):** La visita llega ahora a la vivienda D. Lee las dos indicaciones sobre la mochila. Conserva la que sigue siendo cierta y corrige la que ha cambiado. Después, responde a la pregunta sobre la entrada.
+
+1. «La mochila está en el salón».
+2. «La mochila está debajo de la mesa».
+3. Pregunta de transferencia: «¿Qué habitación queda enfrente de la entrada ahora?».
+
+**Clave docente:** conservar 1; cambiar 2 a «La mochila está encima de la mesa»; en 3, «La cocina queda enfrente de la entrada». Si alguien responde «el baño», invitarle a seguir la columna de la entrada en el plano D. Si confunde encima y debajo, volver al objeto y a la mesa. Para ampliar, encarga a otra pareja una nota con la posición de dos objetos diferentes.
+
+### Datos de los planos para implementación
+
+Filas de fondo y entrada, ambas de izquierda a derecha tal como se ven desde la entrada. Usar estos mismos datos para el plano visual, su alternativa textual y las pruebas. En la alternativa, nombrar celdas y objetos, no mostrar la clave al abrir el ejercicio.
+
+```json
+{
+  "S": {
+    "grid": [
+      [
+        "dormitorio",
+        "baño",
+        "cocina"
+      ],
+      [
+        "escritorio",
+        "entrada",
+        "salón"
+      ]
+    ],
+    "mochila": {
+      "habitación": "salón",
+      "posición": "debajo",
+      "mueble": "mesa"
+    }
+  },
+  "D": {
+    "grid": [
+      [
+        "dormitorio",
+        "cocina",
+        "baño"
+      ],
+      [
+        "salón",
+        "entrada",
+        "escritorio"
+      ]
+    ],
+    "mochila": {
+      "habitación": "salón",
+      "posición": "encima",
+      "mueble": "mesa"
+    }
+  }
+}
+```
 
 ## Antes de implementación y publicación
 
