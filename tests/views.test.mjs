@@ -653,7 +653,9 @@ test('Unit 4 Nube practice has two passes, optional transcript, and explanatory 
  const h=await harness({initialHash:'#'+route});
  click(h,'u4-practice',{value:'nube'});
  assert.match(h.get('#main').innerHTML,/First listen.*identify the animal/);
- assert.doesNotMatch(h.get('#main').innerHTML,/id="u4-nube-script"|<audio/);
+ assert.doesNotMatch(h.get('#main').innerHTML,/id="u4-nube-script"/);
+ const {nubeRecording}=await import('../data/unit4-listening.mjs');
+ assert.equal(h.get('#main').innerHTML.includes('id="u4-nube-audio"'),Boolean(nubeRecording));
  click(h,'u4-nube-answer',{value:'animal:0'});
  assert.match(h.get('#announcement').textContent,/first sentence/);
  click(h,'u4-nube-answer',{value:'animal:1'});
@@ -750,4 +752,17 @@ test('Unit 3 warns before closing with open writing but not for short practice a
  write('u3-p1','veintidós');
  assert.equal(warns(),false);
  assert.equal(h.storage.size,0);
+});
+
+test('Unit 4 exposes the transcript fallback if the Nube recording fails',async()=>{
+ const h=await harness({initialHash:'#course/1st-year/unit/4/practise'});
+ click(h,'u4-practice',{value:'nube'});
+ const player={id:'u4-nube-audio',hidden:false};
+ const note=h.get('#u4-nube-audio-error');
+ note.hidden=true;
+ h.get('#main').listeners.error({target:player});
+ assert.equal(player.hidden,true);
+ assert.equal(note.hidden,false);
+ click(h,'u4-nube-transcript',{value:'toggle'});
+ assert.match(h.get('#main').innerHTML,/id="u4-nube-script".*Se llama Nube/);
 });
