@@ -1,6 +1,6 @@
 # U5 · Donde vivo · paquete de desarrollo
 
-First Year, 7–9 clases de 50 min. Fuente: matriz de octubre G04/G08/G10/G14, L06/L17 y referencia de Tapitas. **En desarrollo: materiales y claves, sin interfaz ni grabaciones.** Ningún alumno debe dar su dirección, explicar su situación familiar ni describir su casa real.
+First Year, 7–9 clases de 50 min. Fuente: matriz de octubre G04/G08/G10/G14, L06/L17 y referencia de Tapitas. **En desarrollo: borrador web navegable en rama, sin grabaciones ni publicación.** Ningún alumno debe dar su dirección, explicar su situación familiar ni describir su casa real.
 
 ## Resultado de la unidad
 
@@ -115,8 +115,9 @@ Filas de fondo y entrada, ambas de izquierda a derecha tal como se ven desde la 
 }
 ```
 
-## Antes de implementación y publicación
+## Borrador web y pendientes antes de publicar
 
-- Comprobar ambas soluciones contra los planos con coordenadas; misma convención entrada/fondo en texto y dibujo. No convertir la lectura cultural en test de estereotipos.
+- El borrador usa una tabla semántica y las mismas coordenadas para los planos y sus claves. Chromium a 360 px: recorrido por las cinco secciones, foco y comprobación con teclado, transcripción cerrada al inicio, borradores separados de A/B y vuelta de la Biblioteca, tres claves de transferencia y sin desbordamiento horizontal. No equivale a una prueba en iPad real.
+- Completar la cobertura de 7 clases del paquete: ampliar los ejercicios de lectura con cita de evidencia y la producción guiada de vivir/comer. Crear o enlazar una ficha específica de biblioteca si el índice no ofrece un modelo adecuado de «hay / está».
 - Preparar P01–P04 con los modelos exactos de las secciones A–D que se seleccionen tras inventario. No gastar créditos ni publicar sin autorización/validación vigentes.
 - Probar contraste, foco, móvil, iPad/Safari real, transcripción, reproducción, vuelta de Biblioteca y conservación temporal de borrador. Sin datos del alumnado.

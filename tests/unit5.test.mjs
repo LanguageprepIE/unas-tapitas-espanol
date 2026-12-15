@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {availableUnit,findUnit,parseRoute,unitHash} from '../catalogue.mjs';
+import {plans,oppositeEntrance,items,listening,homes} from '../data/unit5.mjs';
+import {unit5UI,newUnit5State} from '../unit5.mjs';
+
+const render=(section,state=newUnit5State())=>unit5UI(section,{L:(en,es)=>en+' / '+es,T:(en)=>en,E:s=>String(s).replaceAll('<','&lt;'),mode:'bi'},state);
+test('U5 branch draft exposes the five sections without being marked complete',()=>{
+ const unit=findUnit('1st-year','5');
+ assert.equal(unit.status,'preview');
+ assert.ok(availableUnit(unit));
+ for(const section of ['overview','learn','explore','practise','communicate','play']){
+  assert.equal(parseRoute(unitHash(section,'1st-year','5')).section,section);
+  assert.match(render(section==='overview'?'unit':section),/Development preview/);
+ }
+ assert.equal(parseRoute(unitHash('learn','2nd-year','5')).kind,'course');
+});
+test('both floor plan models match the agreed worksheets and transfer keys',()=>{
+ const pkg=readFileSync(new URL('../docs/unit5/paquete-donde-vivo.md',import.meta.url),'utf8');
+ assert.deepEqual(plans,JSON.parse(pkg.match(/```json\n([\s\S]+?)\n```/)[1]));
+ const s=plans.S,d=plans.D;
+ assert.equal(homes[oppositeEntrance(s)][1],items.bath[3]);
+ assert.equal(homes[oppositeEntrance(d)][1],items.transfer[3]);
+ assert.equal(d.mochila.habitación,s.mochila.habitación);
+ assert.match(items.retain[3],new RegExp(d.mochila.habitación));
+ assert.match(items.rewrite[3],new RegExp(d.mochila.posición));
+ assert.notEqual(d.mochila.posición,s.mochila.posición);
+ assert.equal(s.grid[0].indexOf('cocina'),s.grid[1].indexOf('salón'));
+});
+test('listening has two passes, closes support by default and implies no media',()=>{
+ const html=render('practise');
+ assert.match(html,/First listen[\s\S]+Second listen/);
+ assert.equal((html.match(/<details>/g)||[]).length,2);
+ assert.doesNotMatch(html,/<details open|<audio/);
+ assert.equal(new Set(listening.map(([who])=>who)).size,2);
+ assert.ok(listening.some(([,line])=>line.includes('vivo en Santiago')));
+});
+test('visitor role does not see host plan or notes, and notes are escaped',()=>{
+ const state=newUnit5State();state.drafts.host='<host-only>';state.drafts.visitor='Borrador B';
+ state.role='host';
+ assert.match(render('communicate',state),/<table[\s\S]+&lt;host-only>/);
+ state.role='visitor';const html=render('communicate',state);
+ assert.match(html,/Borrador B/);
+ assert.doesNotMatch(html,/<table|host-only/);
+});

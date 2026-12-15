@@ -164,3 +164,15 @@
 .u3-calendar caption {text-align:start;font-weight:700;padding-bottom:.35rem}
 .u3-calendar :is(th,td) {padding:.25rem;border:1px solid #a8b9b7}
 .u3-calendar [aria-current=date] {background:#275357;color:#fff;font-weight:700}
+
+.u5 > .panel { margin-block: 1rem; }
+.u5 .u5-floor { border-collapse: collapse; width: 100%; table-layout: fixed; margin-block: 1rem; }
+.u5-floor caption { text-align: left; margin-bottom: .5rem; }
+.u5-floor th, .u5-floor td { border: 1px solid currentColor; padding: .5rem .3rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.u5-floor td small { display: block; margin-top: .3rem; }
+.u5-question { margin-block: 1rem; }
+.u5-question label, .u5 label[for="u5-draft"] { display: block; font-weight: 650; }
+.u5-question select { max-inline-size: 100%; }
+.u5-question [role="status"]:empty { margin: 0; }
+.u5 textarea { width: 100%; }
+.u5 details { margin-block: .75rem; }
