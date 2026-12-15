@@ -31,7 +31,7 @@ test('both floor plan models match the agreed worksheets and transfer keys',()=>
 test('listening has two passes, closes support by default and implies no media',()=>{
  const html=render('practise');
  assert.match(html,/First listen[\s\S]+Second listen/);
- assert.equal((html.match(/<details>/g)||[]).length,2);
+ assert.equal((html.split('Una visita a casa de Sofía')[1].match(/<details>/g)||[]).length,2);
  assert.doesNotMatch(html,/<details open|<audio/);
  assert.equal(new Set(listening.map(([who])=>who)).size,2);
  assert.ok(listening.some(([,line])=>line.includes('vivo en Santiago')));
@@ -43,4 +43,14 @@ test('visitor role does not see host plan or notes, and notes are escaped',()=>{
  state.role='visitor';const html=render('communicate',state);
  assert.match(html,/Borrador B/);
  assert.doesNotMatch(html,/<table|host-only/);
+});
+test('reading evidence and optional writing help stay separate from the listening',()=>{
+ const reading=render('practise');
+ assert.match(reading,/From text D, write or say the shortest phrase/);
+ assert.match(reading,/From text S, find a different clue/);
+ assert.match(reading,/<details><summary>[^<]*(?:<span[^>]*>)?Compare after giving your evidence[\s\S]+D: enfrente de la entrada/);
+ assert.doesNotMatch(reading,/<details open/);
+ const task=render('communicate');
+ assert.match(task,/href="#library\/agreement"/);
+ assert.match(task,/<details>[\s\S]+introduces something[\s\S]+says where it is[\s\S]+describes it/);
 });

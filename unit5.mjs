@@ -38,7 +38,7 @@ export function unit5UI(section,{L,T,E,mode},state){
    <tbody>${plan.grid.map((row,i)=>`<tr><th scope="row">${i?b('Near row','Fila de entrada'):b('Far row','Fila del fondo')}</th>${row.map(room=>`<td lang="es">${E(homes[room][1])}${room===plan.mochila.habitación?`<small>sofá · mochila ${E(plan.mochila.posición)} de la mesa</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  };
  const links=`<nav class="step-nav" aria-label="${E(T('Unit sections','Apartados de la unidad'))}">${aulaSections.map(([id,en,es],i)=>`<a href="#${hash(id)}"${id===section?' aria-current="page"':''}>${i+1}. ${b(en,es)}</a>`).join('')}</nav>`;
- const languageHelp=`<a href="#library" id="u5-library" data-action="open-library">${b('Open the resource library','Abrir la biblioteca de recursos')}</a>`;
+ const languageHelp=`<a href="#library/agreement" id="u5-library" data-action="open-library">${b('Library: articles, gender and number','Biblioteca: artículos, género y número')}</a>`;
  let content='';
  switch(section){
  case 'unit':
@@ -56,7 +56,14 @@ export function unit5UI(section,{L,T,E,mode},state){
     `<p>${L('Compare these two fictional examples, not housing in either country as a whole.','Compara estos dos ejemplos ficticios, no las viviendas de cada país en general.')}</p>
     <p>${s('S · Vivo en Santiago de Chile. En mi casa hay una cocina pequeña. La cocina está al lado del salón. El baño está enfrente de la entrada.')}</p>
     <p>${s('D · Vivo en Dublín. La cocina está enfrente de la entrada. En el salón hay un sofá y una mesa. Mi mochila está encima de la mesa.')}</p>${check('reading')}
-    <p>${L('Point to the words that prove your answer. Tell a partner one difference.','Señala las palabras que justifican tu respuesta. Comenta una diferencia con tu compañero.')}</p>`)+
+    <ol>
+      <li>${L('From text D, write or say the shortest phrase that proves where the kitchen is. Include the reference point.','Del texto D, escribe o di el fragmento más breve que demuestra dónde queda la cocina. Incluye el punto de referencia.')}</li>
+      <li>${L('From text S, find a different clue about the kitchen. What room does it name? Use both clues to explain one difference to a partner.','En el texto S, busca otra pista sobre la cocina. ¿Qué habitación menciona? Usa las dos pistas para explicar una diferencia a tu compañero.')}</li>
+    </ol>
+    <details><summary>${b('Compare after giving your evidence','Compara después de dar tus pistas')}</summary>
+      <p>${s('D: enfrente de la entrada. S: al lado del salón.')}</p>
+      <p>${L('In both cases the clue works because it refers to a place the visitor can find.','En los dos casos la pista funciona porque señala un lugar que la visita puede encontrar.')}</p>
+    </details>`)+
    panel(s('Una visita a casa de Sofía'),
     `<p class="notice">${L('Teacher or partner read-aloud in this draft. The recording is not available yet.','Lectura en voz alta por el profesor o un compañero en este borrador. La grabación aún no está disponible.')}</p>
     <h3>${b('First listen · city and object','Primera escucha · ciudad y objeto')}</h3>${['city','object'].map(check).join('')}
@@ -73,7 +80,14 @@ export function unit5UI(section,{L,T,E,mode},state){
     <div class="flow-actions">${options.map(([id,en,es])=>`<button id="u5-role-${id}" class="ghost" data-action="u5-role" data-value="${id}" aria-pressed="${state.role===id}">${b(en,es)}</button>`).join('')}</div>
     ${state.role==='visitor'?`<p>${s('Estoy en la entrada. Necesito encontrar el baño y la mochila.')}</p><p>${s('¿Dónde está…? Entonces…, ¿verdad?')}</p>`:floor('S')}
     <p>${state.role==='solo'?L('Write 3–4 sentences and add one question a visitor might ask.','Escribe 3–4 frases y añade una pregunta que podría hacer la visita.'):L('Ask, answer and confirm one detail. Then write 3–4 sentences to leave a useful note.','Pregunta, responde y confirma un dato. Después, escribe 3–4 frases para dejar una nota útil.')}</p>
-    <p>${s('En la casa hay… / El baño está… / La mochila está…')}</p>
+    <details><summary>${b('Writing help: hay, está, es','Ayuda para escribir: hay, está, es')}</summary>
+      <ul>
+        <li>${s('En casa hay una cocina.')} ${L('(introduces something)','(presenta algo)')}</li>
+        <li>${s('La cocina está al lado del salón.')} ${L('(says where it is)','(dice dónde está)')}</li>
+        <li>${s('La cocina es pequeña.')} ${L('(describes it)','(lo describe)')}</li>
+      </ul>
+      <p>${L('Use the bathroom or the backpack in your own example. Which pattern helps you give directions?','Usa el baño o la mochila en tu propio ejemplo. ¿Qué modelo te sirve para dar indicaciones?')}</p>
+    </details>
     <label for="u5-draft">${b('My fictional note','Mi nota ficticia')}</label>
     <textarea id="u5-draft" rows="5" spellcheck="false" lang="es">${E(state.drafts[state.role])}</textarea>
     <p class="small">${L('Use no real names or addresses. Your draft is kept only until you reload or close this tab.','No uses nombres reales ni direcciones. El borrador dura hasta que recargas o cierras esta pestaña.')}</p>
