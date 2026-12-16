@@ -54,3 +54,13 @@ test('reading evidence and optional writing help stay separate from the listenin
  assert.match(task,/href="#library\/agreement"/);
  assert.match(task,/<details>[\s\S]+introduces something[\s\S]+says where it is[\s\S]+describes it/);
 });
+
+test('change of speaker moves from recognition to a fictional reply and question',()=>{
+ const html=render('explore');
+ const ids=['speakHome','askHome','reportHome','reportMeal'];
+ assert.deepEqual(ids.map(id=>items[id][3]),['vivo','vives','vive','come']);
+ for(const id of ids)assert.ok(html.includes('data-u5-check="'+id+'"'));
+ assert.match(html,/Now change roles[\s\S]+ask Álex one question/);
+ assert.match(html,/<details><summary>[\s\S]+Compare after you try[\s\S]+Vivo en Santiago y como en el salón/);
+ assert.doesNotMatch(html,/<details open/);
+});

@@ -118,7 +118,18 @@ Filas de fondo y entrada, ambas de izquierda a derecha tal como se ven desde la 
 ## Borrador web y pendientes antes de publicar
 
 - El borrador usa una tabla semántica y las mismas coordenadas para los planos y sus claves. Chromium a 360 px: recorrido por las cinco secciones, foco y comprobación con teclado, transcripción cerrada al inicio, borradores separados de A/B y vuelta de la Biblioteca, tres claves de transferencia y sin desbordamiento horizontal. No equivale a una prueba en iPad real.
-- La lectura pide una prueba breve de cada texto. Communicate ofrece ayuda desplegable para «hay / está / es» y enlaza la ficha de concordancia ya publicada. Queda ampliar la producción guiada de vivir/comer y contrastar la cobertura de las siete clases del paquete.
+- La lectura pide una prueba breve de cada texto. Communicate ofrece ayuda desplegable para «hay / está / es» y enlaza la ficha de concordancia ya publicada. Explore practica el cambio yo → tú → Sofía con vivir y comer en un intercambio ficticio; termina con una respuesta y una pregunta propias. Queda contrastar la cobertura de las siete clases del paquete.
 - No incorporar U5 a la publicación de U4: la etiqueta de vista de desarrollo no impide abrir un enlace directo en una compilación que incluya U5. Al publicar U4, comprobar que el enlace directo a U5 vuelve al curso sin mostrar contenido. Incorporar la base publicada de U4 a esta rama y volver a probar ambas unidades aquí antes de promover U5.
 - Preparar P01–P04 con los modelos exactos de las secciones A–D que se seleccionen tras inventario. No gastar créditos ni publicar sin autorización/validación vigentes.
 - Probar contraste, foco, móvil, iPad/Safari real, transcripción, reproducción, vuelta de Biblioteca y conservación temporal de borrador. Sin datos del alumnado.
+
+## Inventario de grabación pendiente
+
+Usar los modelos de Learn exactamente como se muestran, sin locutar traducciones ni etiquetas:
+
+- **P01:** Soy de Valparaíso y vivo en Santiago de Chile.
+- **P02:** En casa hay una cocina. La cocina está al lado del salón.
+- **P03:** El baño está enfrente de la entrada. La mochila está debajo de la mesa.
+- **P04:** Yo vivo en Santiago. Tú vives en Dublín. Álex vive en Dublín. Yo como; tú comes; Sofía come.
+
+E01 reutiliza literalmente los seis turnos del guion de arriba, dos voces. Laura López para Sofía y JR para Álex son candidaturas de continuidad de U3, sujetas a revisión de oído. En total, 523 caracteres de texto para un intento de cada entrada (cuatro clips y seis turnos); no equivale a créditos facturables. Mantener el original natural y el selector con 0,80× inicial. Comprobar saldo y facturación adicional antes de generar, validar pronunciación de topónimos y constatar reproducción real con el guion cerrado. No hay grabaciones todavía.

@@ -59,6 +59,10 @@ export const homes = {
 };
 
 export const items = {
+ speakHome:['Álex: «Yo ___ en Dublín».','Álex: «Yo ___ en Dublín».',['vives','vivo','vive'],'vivo','Álex is speaking about himself.','Álex habla de sí mismo.'],
+ askHome:['Álex → Sofía: «¿Tú ___ en Santiago?».','Álex → Sofía: «¿Tú ___ en Santiago?».',['vive','vivo','vives'],'vives','Álex is asking the person in front of him.','Álex pregunta a la persona que tiene delante.'],
+ reportHome:['Álex, about Sofía: «Sofía ___ en Santiago».','Álex, sobre Sofía: «Sofía ___ en Santiago».',['vives','vive','vivo'],'vive','This time Álex is talking about Sofía, not to her.','Ahora Álex habla de Sofía, no con ella.'],
+ reportMeal:['Álex, about Sofía: «Sofía ___ en el salón».','Álex, sobre Sofía: «Sofía ___ en el salón».',['comes','como','come'],'come','Comer and vivir use the same ending here. Who is the sentence about?','Comer y vivir usan la misma terminación aquí. ¿De quién habla la frase?'],
  origin:['Which is Sofía’s home city?','¿En qué ciudad vive Sofía?',['Valparaíso','Santiago','Dublín'],'Santiago','Look for «vivo en», not «soy de».','Busca «vivo en», no «soy de».'],
  introduce:['En casa ___ una cocina.','En casa ___ una cocina.',['hay','está','es'],'hay','You are introducing a room for the first time.','Presentas una habitación por primera vez.'],
  locate:['La cocina ___ al lado del salón.','La cocina ___ al lado del salón.',['hay','está','es'],'está','This tells us where the room is.','Esto indica dónde queda la habitación.'],
