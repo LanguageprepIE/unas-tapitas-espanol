@@ -66,7 +66,7 @@ En pareja, A solo tiene el plano S y B solo recibe el mensaje «Estoy en la entr
 2. «La mochila está debajo de la mesa».
 3. Pregunta de transferencia: «¿Qué habitación queda enfrente de la entrada ahora?».
 
-**Clave docente:** conservar 1; cambiar 2 a «La mochila está encima de la mesa»; en 3, «La cocina queda enfrente de la entrada». Si alguien responde «el baño», invitarle a seguir la columna de la entrada en el plano D. Si confunde encima y debajo, volver al objeto y a la mesa. Para ampliar, encarga a otra pareja una nota con la posición de dos objetos diferentes.
+**Clave docente:** conservar 1; cambiar 2 a «La mochila está encima de la mesa»; en 3, «La cocina queda enfrente de la entrada». Para cerrar, la visita recibe dos indicaciones propias, conservando el salón y actualizando la posición y la habitación de enfrente. En pareja, quien escucha señala ambas ubicaciones; individualmente, el alumno sigue sus propias pistas en el plano. El modelo se abre después del intento y no se exige reproducirlo literalmente. Si alguien responde «el baño», invitarle a seguir la columna de la entrada en el plano D. Si confunde encima y debajo, volver al objeto y a la mesa. Para ampliar, encarga a otra pareja una nota con la posición de dos objetos diferentes.
 
 ### Datos de los planos para implementación
 

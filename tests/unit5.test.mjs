@@ -64,3 +64,12 @@ test('change of speaker moves from recognition to a fictional reply and question
  assert.match(html,/<details><summary>[\s\S]+Compare after you try[\s\S]+Vivo en Santiago y como en el salón/);
  assert.doesNotMatch(html,/<details open/);
 });
+
+test('Play ends with two usable directions for pair or solo work, not only recognition',()=>{
+ const html=render('play'), section=html.split('Leave two directions for the visitor')[1];
+ assert.ok(section);
+ assert.match(section,/where the backpack is now and which room is opposite the entrance/);
+ assert.match(section,/With a partner:[\s\S]+On your own:/);
+ assert.match(section,/<details><summary>[\s\S]+Compare after giving your directions[\s\S]+La mochila sigue en el salón, pero ahora está encima de la mesa. La cocina está enfrente de la entrada./);
+ assert.doesNotMatch(section,/<details open/);
+});

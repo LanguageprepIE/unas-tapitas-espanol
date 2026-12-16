@@ -108,7 +108,16 @@ export function unit5UI(section,{L,T,E,mode},state){
     ${floor('D')}
     <ol lang="es"><li>La mochila está en el salón.</li><li>La mochila está debajo de la mesa.</li></ol>
     ${['retain','rewrite','transfer'].map(check).join('')}
-    <p>${L('Tell a partner what stayed the same and what changed. Point to one detail that proves it.','Cuéntale a tu compañero qué se mantiene y qué cambia. Señala una pista que lo demuestra.')}</p>`);
+    <h3>${b('Leave two directions for the visitor','Deja dos indicaciones para la visita')}</h3>
+    <p>${L('Your visitor is in the entrance of home D. Say or write two directions: where the backpack is now and which room is opposite the entrance. Keep the clue that is still useful.','La visita está en la entrada de la casa D. Di o escribe dos indicaciones: dónde está ahora la mochila y qué habitación queda enfrente de la entrada. Conserva la pista que todavía sirve.')}</p>
+    <ul>
+      <li>${L('With a partner: read your directions without pointing. Can your partner point to both places?','En pareja: lee tus indicaciones sin señalar. ¿Puede tu compañero señalar los dos lugares?')}</li>
+      <li>${L('On your own: trace both clues on the plan. Check the room and the position of the backpack.','Individual: sigue las dos indicaciones en el plano. Comprueba la habitación y la posición de la mochila.')}</li>
+    </ul>
+    <details><summary>${b('Compare after giving your directions','Compara después de dar tus indicaciones')}</summary>
+      <p>${s('La mochila sigue en el salón, pero ahora está encima de la mesa. La cocina está enfrente de la entrada.')}</p>
+      <p>${L('Your words can be different. Both directions need to work on the plan.','Puedes usar otras palabras. Las dos indicaciones tienen que funcionar en el plano.')}</p>
+    </details>`);
   break;
  }
  return `<div class="page u5"><p class="eyebrow">1st Year · ${b('Unit 5 · Development preview','Unidad 5 · Vista de desarrollo')}</p><h1 lang="es">Donde vivo</h1>${links}${content}</div>`;
