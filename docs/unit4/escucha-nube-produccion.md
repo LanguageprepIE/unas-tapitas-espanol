@@ -24,3 +24,8 @@ Separar la escucha de comprensión de los cuatro modelos que acompañan ejemplos
 | D · Cuidamos a Coco | model-care.mp3 | Yo cuido a Coco. Tú cuidas a Coco. Inés cuida a Coco. |
 
 El modelo de B no es un recorte del diálogo: cambia «Tengo» por «Hay» y vuelve a nombrar a la gata. Para A, no se debe recortar con pérdida de naturalidad ni reciclar una toma sin verificar. La web no muestra los reproductores de modelo hasta asignar los archivos verificados en unit4Models. Con los MP3 reales: prueba de oído, decodificación, 0,80× inicial y 1×, repetición y Safari/iPad; los modelos no sustituyen el diálogo completo.
+
+## Comprobación técnica antes de publicar
+Con Node, FFmpeg y ffprobe disponibles, ejecutar `npm run check:unit4-release` para la candidata privada. El control compila el sitio y verifica en la copia empaquetada cinco MP3 distintos, con el nombre asignado a cada recurso y decodificación completa, las seis rutas de U4 y que un enlace directo a U5 regresa al curso. El borrador sin grabaciones sigue permitiendo compilar normalmente, pero no pasa este control.
+
+Tras revisión y autorización, ejecutar `npm run check:unit4-release -- --public` en la rama de U4 para comprobar además su estado en el catálogo. Revisar también que ya no aparezca la etiqueta de prototipo. Este control técnico no sustituye la revisión de oído, el selector y la reproducción en Safari/iPad real; tampoco despliega ni fusiona la unidad.
