@@ -29,3 +29,7 @@ El modelo de B no es un recorte del diálogo: cambia «Tengo» por «Hay» y vue
 Con Node, FFmpeg y ffprobe disponibles, ejecutar `npm run check:unit4-release` para la candidata privada. El control compila el sitio y verifica en la copia empaquetada cinco MP3 distintos, con el nombre asignado a cada recurso y decodificación completa, las seis rutas de U4 y que un enlace directo a U5 regresa al curso. El borrador sin grabaciones sigue permitiendo compilar normalmente, pero no pasa este control.
 
 Tras revisión y autorización, ejecutar `npm run check:unit4-release -- --public` en la rama de U4 para comprobar además su estado en el catálogo. Revisar también que ya no aparezca la etiqueta de prototipo. Este control técnico no sustituye la revisión de oído, el selector y la reproducción en Safari/iPad real; tampoco despliega ni fusiona la unidad.
+
+## Candidata grabada, 18 de diciembre
+Ocho tomas en ElevenLabs, una por texto, Eleven Multilingual v2 a 1×. Laura López: Mara (turnos 1 y 3) y modelos pets, possession y care. María Díaz: Inés (turnos 2 y 4) y modelo people. Se verificó saldo incluido antes de generar; no se modificó el plan ni la facturación. Nube conserva las pausas de las tomas y añade 0,32 s entre turnos; se ajustó el nivel del último turno (+4 dB) y el del modelo pets (−2 dB). No se ralentizó el máster. Nube: 15,02 s; −20,1 dBFS de media y −3,1 dBFS de pico.
+Los cinco MP3 pasan la comprobación técnica. Pendiente de revisión humana de pronunciación, ritmo y reproducción en Safari/iPad real; esto no autoriza publicar.

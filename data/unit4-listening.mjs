@@ -1,11 +1,11 @@
 // Enable the relative path only after the final local MP3 has been verified.
-export const nubeRecording=null;
+export const nubeRecording='assets/audio/unit4/nube.mp3';
 // These are pronunciation models, not the Nube comprehension recording.
 export const unit4Models={
- people:{text:'Soy Inés, la prima de Mara.',recording:null},
- pets:{text:'Hay una gata. La gata se llama Nube.',recording:null},
- possession:{text:'Es el perro de Mara. Es su perro.',recording:null},
- care:{text:'Yo cuido a Coco. Tú cuidas a Coco. Inés cuida a Coco.',recording:null}
+ people:{text:'Soy Inés, la prima de Mara.',recording:'assets/audio/unit4/model-people.mp3'},
+ pets:{text:'Hay una gata. La gata se llama Nube.',recording:'assets/audio/unit4/model-pets.mp3'},
+ possession:{text:'Es el perro de Mara. Es su perro.',recording:'assets/audio/unit4/model-possession.mp3'},
+ care:{text:'Yo cuido a Coco. Tú cuidas a Coco. Inés cuida a Coco.',recording:'assets/audio/unit4/model-care.mp3'}
 };
 export const nubeDialogue = [
  ['Mara','Tengo una gata. Se llama Nube.'],
