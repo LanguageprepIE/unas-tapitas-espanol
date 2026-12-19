@@ -73,3 +73,30 @@ test('Play ends with two usable directions for pair or solo work, not only recog
  assert.match(section,/<details><summary>[\s\S]+Compare after giving your directions[\s\S]+La mochila sigue en el salón, pero ahora está encima de la mesa. La cocina está enfrente de la entrada./);
  assert.doesNotMatch(section,/<details open/);
 });
+
+test('Learn contrasts origin and residence and lets learners correct the preposition',()=>{
+ const html=render('learn');
+ for(const [id,prompt,answer,cue] of [
+  ['origin','¿De dónde es Sofía?','Valparaíso','soy de'],
+  ['residence','¿Dónde vive Sofía?','Santiago','vivo en']
+ ]){
+  assert.equal(items[id][1],prompt);
+  assert.equal(items[id][3],answer);
+  assert.ok(items[id][5].includes(cue));
+  assert.ok(html.includes('data-u5-check="'+id+'"'));
+ }
+ assert.match(html,/Where is Sofía from\?/);
+ assert.match(html,/Where does Sofía live\?/);
+ assert.match(html,/Soy de Dublín y vivo en Dublín/);
+ assert.equal(items.fixResidence[3],'en');
+ assert.equal(items.city[3],'Santiago');
+});
+test('Communicate asks the visitor to repeat both locations before checking the plan',()=>{
+ const state=newUnit5State();
+ state.role='visitor';
+ const visitor=render('communicate',state);
+ assert.match(visitor,/The visitor repeats where the bathroom is and where the backpack is before checking the plan/);
+ assert.doesNotMatch(visitor,/<table/);
+ state.role='solo';
+ assert.match(render('communicate',state),/add one question a visitor might ask/);
+});
