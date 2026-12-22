@@ -1,0 +1,34 @@
+.g4 {color:var(--ink); margin-block:1rem; line-height:1.45; overflow-wrap:anywhere}
+.g4 .g4-head,.g4 .g4-end {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; margin-block:.8rem}
+.g4 .g4-head h2 {margin:0}
+.g4 .g4-head b {display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; padding:.3rem .85rem; border-radius:1rem; background:var(--sun)}
+.g4 .g4-layout {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:.8rem; align-items:start}
+.g4 .g4-talk {display:grid; gap:.45rem; grid-template-columns:minmax(0,1fr)}
+.g4 .g4-talk button {min-width:0; text-align:left; font-size:.94rem; padding:.65rem}
+.g4 .g4-talk button:disabled {background:var(--foam); opacity:1; color:var(--ink); border-color:var(--line)}
+.g4 .g4-talk strong {display:block; color:#10565b; margin-top:.3rem}
+.g4 .g4-talk summary {cursor:pointer; min-height:44px; padding:.45rem; color:var(--sea)}
+.g4 .g4-talk details {font-size:.9rem}
+.g4 .g4-talk p {margin-bottom:.55rem}
+.g4 .g4-sheet {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; background:#1b3f4b; padding:.7rem; border-radius:1rem}
+.g4 .g4-sheet button {display:block; position:relative; border:3px solid transparent; color:var(--ink); padding:.22rem; background:#fffcf6; border-radius:.4rem; font-size:.86rem; text-align:left; min-width:0; line-height:1.35; box-shadow:0 3px 1px #102f37}
+.g4 .g4-sheet button:hover:not(:disabled) {background:#d9f3f0}
+.g4 .g4-sheet button:focus-visible {outline:3px dashed white; outline-offset:1px}
+.g4 .g4-sheet button[aria-pressed=true] {border-color:#ffbf3b; background:#ffedbb; opacity:1}
+.g4 .g4-sheet button[aria-pressed=true]::after {content:"✓"; position:absolute; top:.4rem; right:.4rem; border-radius:50%; background:#10565b; color:white; font-size:1.1rem; width:1.6rem; height:1.6rem; text-align:center}
+.g4 .g4-sheet button svg {display:block; width:100%; height:auto; border-radius:.2rem}
+.g4 .g4-sheet button span {display:block; padding:.3rem}
+.g4 .g4-sheet button b {display:inline-block; text-align:center; min-width:1.35em; color:white; background:#1b3f4b; border-radius:.2rem}
+.g4 .g4-end {padding:.75rem; border-radius:.7rem; background:var(--foam)}
+.g4 .g4-end div {flex:1 1 17rem}
+.g4 .g4-end button {flex-wrap:wrap; gap:.35rem}
+@media (max-width:950px) {
+  .g4 .g4-layout {grid-template-columns:minmax(0,1fr)}
+  .g4 .g4-talk {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g4 .g4-talk details {grid-column:1/-1}
+}
+@media (max-width:610px) {
+  .g4 .g4-sheet {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; padding:.45rem}
+  .g4 .g4-talk button,.g4 .g4-sheet button {font-size:.82rem; padding:.2rem}
+  .g4 .g4-sheet button span {padding:.2rem .05rem}
+}

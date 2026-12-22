@@ -1,0 +1,30 @@
+.t4{background:#fff;border:1px solid var(--line);border-radius:22px;overflow-wrap:anywhere;isolation:isolate;color:var(--ink)}
+.t4 .t4-header{display:flex;align-items:center;gap:24px;justify-content:space-between;background:#d9ece6;padding:clamp(16px,3vw,34px);border-radius:21px 21px 0 0}
+.t4 .t4-header p{margin:0;max-width:66ch}
+.t4 .t4-header h2{color:#14474b;font-size:clamp(1.6rem,4vw,2.1rem);margin-bottom:8px}
+.t4-camera{position:relative;flex:0 0 126px;height:86px;background:linear-gradient(#fff6d8 30%,#e6845b 30%);border-radius:14px;border:3px solid var(--ink);box-shadow:5px 6px var(--ink);transform:rotate(8deg);margin:12px}
+.t4-camera:before,.t4-camera:after,.t4-camera i{position:absolute;content:"";border:3px solid var(--ink)}
+.t4-camera:before{top:-13px;left:13px;width:24px;height:7px;background:#ffc75a;border-radius:4px 4px 0 0}
+.t4-camera:after{top:6px;right:9px;width:16px;height:7px;background:#88c6bc;border-radius:3px}
+.t4-camera i{left:31px;top:15px;width:58px;height:58px;background:radial-gradient(circle at 62% 35%,#fff 10%,transparent 11%),radial-gradient(circle,var(--ink) 35%,#70bbb8 36% 50%,var(--ink) 51% 58%,white 59%);border-radius:50%}
+.t4-body{padding:clamp(16px,3vw,32px)}
+.t4 .t4-options,.t4 .t4-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:12px 0 20px}
+.t4 .t4-options>*{min-width:0;text-align:left;background:#f4f8f6;padding:18px;border:1px solid var(--sea);border-radius:14px}
+.t4 .t4-options strong,.t4 .t4-options small{display:block;color:#11555c;margin:5px 0}
+.t4 .t4-options small{font-size:.9em}
+.t4 .t4-strip{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.t4 .t4-strip>*{background:#fffaef;border:1px solid #ac8d53;border-block-start:7px dashed #9a6c38;text-align:left;padding:14px;border-radius:5px;line-height:1.55}
+.t4-number{display:inline-block;background:var(--ink);color:white;padding:3px 10px;letter-spacing:.08em;border-radius:6px;font-size:.86rem;vertical-align:middle}
+.t4 .t4-strip .t4-number{display:table;margin-bottom:12px}
+.t4 .t4-secret{display:flex;flex-wrap:wrap;gap:8px;background:#ffefc9;color:#543823;border-radius:14px;padding:14px;margin-bottom:18px}
+.t4 .t4-secret b{padding:4px 9px;background:#fffaf0;border-radius:6px}
+.t4 .t4-actions{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.t4 button{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.t4 button:not(.primary):hover{background:#e2eee8}
+.t4 button[aria-pressed=true]{background:#e2f5ee;box-shadow:inset 0 0 0 2px var(--sea)}
+.t4 .t4-field,.t4 .t4-field textarea{display:block;width:100%;margin:16px 0}
+.t4 .t4-field textarea{padding:14px;border-radius:10px;border:1px solid var(--sea);font:inherit;resize:vertical}
+.t4 .t4-checks{display:grid;gap:8px;margin-bottom:14px}
+.t4 .t4-checks button{text-align:left}
+.t4 .t4-draft{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:620px){.t4 .t4-camera{display:none}}

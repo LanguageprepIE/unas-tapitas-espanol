@@ -1,0 +1,47 @@
+@import "./u4-talk.css";
+@import "./u4-game.css";
+.u4{overflow-wrap:anywhere;--rust:#963f28}
+.u4 h1{font:700 clamp(1.9rem,4vw,3rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:16px 0}
+.u4 .a4-hero h1{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:6px;color:#fff4d9}
+.a4-hero,.a4-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);align-items:center}
+.a4-hero{background:#124e54 radial-gradient(#ffffff12 1px,transparent 1px) 0 0/13px 13px;border-radius:26px;padding:clamp(20px,4vw,54px);color:white;grid-template-columns:0.87fr 1.13fr}
+.a4-hero h2,.a4-hero p,.a4-hero .secondary{color:white;margin-top:0}
+.a4-hero .a4-kicker,.a4-kicker{font-size:.8rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#ffdb91}
+.a4-photo{margin:8px 0;padding:10px;background:#fffdf6;box-shadow:0 6px 18px #122d3b20;border:1px solid #e5dfd1;position:relative}
+.a4-hero figure{transform:rotate(2deg)}
+.a4-photo:before{content:"";position:absolute;top:-8px;left:36%;width:28%;height:24px;transform:rotate(-4deg);background:#f8ce81cf}
+.a4-photo img{width:100%;display:block}
+.a4-photo figcaption{text-align:center;color:#173a4a;font:italic 1rem Georgia,serif;padding:10px 0 2px}
+.a4-start,.a4-nav a,.a4-index a,.a4-foot a{display:inline-block;border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:700}
+.a4-start{background:#ffda8b;color:#183742}
+.a4-nav,.a4-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:12px 0 20px}
+.a4-index a,.a4-nav a{background:white;border:1px solid var(--line);font-size:.88rem}
+.a4-index a{font-weight:450;color:var(--ink);padding:18px}
+.a4-index strong{display:block;font-size:1.04rem;margin:6px 0;color:var(--sea)}
+.a4-index b,.a4-nav b{font:700 1rem Georgia,serif;color:var(--rust)}
+.a4-index b{font-size:1.55rem}
+.a4-nav a[aria-current],.a4-nav a[aria-current] b,.a4-nav a[aria-current] .secondary,.a4-row button[aria-pressed=true]{color:white;background:var(--sea)}
+.a4-index a:hover,.a4-nav a:hover,.a4-start:hover,.a4-foot a:hover{box-shadow:0 0 0 3px #c17848}
+.a4-row,.a4-foot{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.a4-foot{justify-content:space-between}
+.a4-paper{background:white;padding:clamp(15px,3vw,36px);border:1px solid var(--line);border-radius:20px}
+.a4-paper details{border-bottom:1px solid var(--line);padding:8px 0}
+.a4-paper summary{cursor:pointer;min-height:44px;padding:8px 0;color:var(--sea);font-weight:650}
+.a4-paper small{display:block;color:#465c63;font-size:.88rem}
+.a4-paper audio{width:100%;max-width:500px;display:block}
+.a4-paper input{width:min(100%,16em);padding:9px;border:2px solid var(--sea);border-radius:10px}
+.a4-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:20px 0}
+.a4-words>div,.a4-note,.a4-ok,.a4-retry{padding:14px;background:#e6f3ef;border-radius:10px}
+.a4-words>div{border-left:4px solid var(--sea)}
+.a4-words span{font-weight:700}
+.a4-note,.a4-retry{background:#fff1cf;margin:12px 0}
+.a4-note small{display:inline;margin-left:10px}
+.a4-note mark{background:#ffc683;color:#632517;font-weight:bold}
+.a4-task{border-top:1px dashed #91acab;margin-top:20px;padding:16px 0 0}
+.a4-task h3{margin:0 0 10px}
+.a4-poster{display:flex;align-items:center;gap:14px;background:#ffdd91;border-radius:16px;overflow:hidden;padding:15px;flex-wrap:wrap}
+.a4-poster img{width:42%;max-width:240px;flex:1 1 130px;border-radius:50%}
+.a4-poster div{flex:1 1 180px}
+.a4-poster h2{color:#883319;font-family:Georgia,serif;margin:4px 0}
+@media(max-width:760px){.a4-hero,.a4-split{grid-template-columns:100%}.a4-nav{display:flex;flex-wrap:wrap;gap:4px}.a4-nav a{padding:10px 8px;flex:auto;text-align:center}.a4-nav b{display:none}.a4-index{grid-template-columns:repeat(2,minmax(0,1fr))}.a4-index a{padding:12px}.a4-row button{padding:10px}.a4-photo{max-width:440px;margin-inline:auto}}
+@media(min-width:761px) and (max-width:1000px){.a4-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.a4-nav a{padding:10px 6px;text-align:center}.a4-nav b{display:none}}
