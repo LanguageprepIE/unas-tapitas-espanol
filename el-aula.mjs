@@ -129,7 +129,7 @@ export function aulaUI({L,T,E,button,mode,state:s}){
    <ul class="aula-results" id="aula-results">${found}</ul><p id="aula-no-matches"${found?' hidden':''}>${pair(['No results. Try another word or remove a filter.','No hay resultados. Prueba otra palabra o quita un filtro.'])}</p></div>`;
   }
   return `<div class="page aula"><nav class="breadcrumb"><a id="aula-index" href="#library">${pair(['Library','Biblioteca'])}</a></nav><h1>${pair(r.title)}</h1>${back}
-  ${panel(['Notice the pattern','Fíjate en el patrón'],r.lesson.map(p=>`<p>${teaching(p)}</p>`).join('')+bank(r))}
+  ${panel(['Notice the pattern','Fíjate en el patrón'],r.lesson.map(p=>`<p>${teaching(p)}</p>`).join('')+bank(r)+(id==='objects'?'<p lang="es">Hay cuatro personas. En mi familia somos cuatro. Tengo un hermano.</p>'+pair(['Somos includes the speaker. Hay counts what is there. Tengo tells you what I have.','Somos incluye a quien habla. Hay indica lo que hay y tengo lo que tengo.']):''))}
   ${panel(['Practise','Practica'],quiz({list:r.items,key:'resource-'+id}))}
   ${panel(['Use it','Ponlo en práctica'],`<p>${teaching(r.apply)}</p><label for="aula-note">${pair(['Notes in Spanish (optional)','Notas en español (opcional)'])}</label><textarea id="aula-note" lang="es" class="input">${E(s.notes[id]??'')}</textarea>${describe('review-'+id,['Review your work','Revisa tu trabajo'],`<p>${teaching(r.review)}</p>`)}`)}</div>`;
  }

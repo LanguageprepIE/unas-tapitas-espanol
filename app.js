@@ -1,3 +1,5 @@
+import {familyResources} from './data/album.mjs';
+import {unit4UI,fourAction,fourInput,fourCompleted} from './unit4.mjs';
 import {unit3UI,u3,changeU3} from './unit3.mjs';
 import {profilesResources} from './data/unit3.mjs';
 import {audioSpeeds,setAudioSpeed,speedSelect} from './activity-library/audio-speed.mjs';
@@ -32,7 +34,7 @@ let unit2HelpVisit=null;
 let audioSpeed=.80;
 let route=parseRoute(location.hash);
 const state={play:newPlayState(),unit2:newUnit2State(),mode:'en',section:'home',completed:new Set(),saving:false,storageError:false,large:false,lessonOpen:'greetings',vocabTab:'phrases',vocabSearch:'',labKind:'age',labPerson:'yo',labValue:'trece',predAnswer:'',predChecked:false,explore:newExploreState(),q:0,practiceTopic:'all',learnChecks:new Set(),learnExtras:new Set(),readingChecks:new Set(),qValues:{},qFeedback:{},qPractised:new Set(),qAttempted:new Set(),audioNotice:false,listeningAnswers:{},listeningChecked:new Set(),listeningTranscripts:new Set(),audioPositions:{},missionAt:0,missionValues:{},missionFeedback:{},commCards:false,commMode:'solo',commTask:'list',commOpen:new Set(),commWork:{},meetingChoice:'',meetingChecked:false,draft:'',checks:{},reflection:'',helpReturn:null};
-try{const p=loadUnitProgress(localStorage,'1st-year','1');if(p)Object.assign(state,p,{section:'home',completed:new Set(p.completed),saving:true});const preferences=loadPreferences(localStorage);if(preferences)Object.assign(state,preferences,{saving:true});}catch{state.storageError=true;}
+try{const p=loadUnitProgress(localStorage,'1st-year','1');if(p)Object.assign(state,p,{section:'home',completed:new Set(p.completed),saving:true});for(const id of loadUnitProgress(localStorage,'1st-year','4')?.completed??[])fourCompleted.add(id);const preferences=loadPreferences(localStorage);if(preferences)Object.assign(state,preferences,{saving:true});}catch{state.storageError=true;}
 const $=s=>document.querySelector(s), main=$('#main');
 const hideWordModel=attachWordModelReveal(main,window,document);
 let dayAudio;
@@ -45,7 +47,7 @@ const teach=p=>L(...p.map(teachingMarkup));
 const steps=[['learn','Learn','Aprende','Notice useful language.','Descubre expresiones útiles.'],['explore','Explore','Experimenta','Change it. See what happens.','Cambia algo y observa.'],['practise','Practise','Practica','Try it with helpful feedback.','Practica con feedback útil.'],['communicate','Communicate','Comunica','Use Spanish for a purpose.','Usa el español con un propósito.']];
 const go=(id,label,cls='')=>`<a href="#${['home'].includes(id)||id.startsWith('course/')?id:unitHash(id)}" class="${cls}" ${cls==='current'?'aria-current="page"':''}>${label}</a>`;
 const button=(action,label,cls='',extra='')=>`<button type="button" data-action="${action}" class="${cls}" ${extra}>${label}</button>`;
-function save(){if(!state.saving)return;try{if(route.kind==='unit'&&route.unit==='1')saveUnitProgress(localStorage,route.course,route.unit,{...state,section:state.section==='unit'?'home':state.section},route.level);savePreferences(localStorage,state.mode);state.storageError=false;}catch{state.saving=false;state.storageError=true;}}
+function save(){if(!state.saving)return;try{if(route.kind==='unit'&&route.unit==='1')saveUnitProgress(localStorage,route.course,route.unit,{...state,section:state.section==='unit'?'home':state.section},route.level);if(route.kind==='unit'&&route.unit==='4')saveUnitProgress(localStorage,route.course,'4',{mode:state.mode,section:state.section,completed:fourCompleted,play:newPlayState()});savePreferences(localStorage,state.mode);state.storageError=false;}catch{state.saving=false;state.storageError=true;}}
 function announce(en,es){$('#announcement').textContent=T(en,es);}
 // Use the existing persistent live region after rendering; keep focus on the control.
 function announceQuestionExperiment(){const scene=questionScene(state.explore);announce(`${scene.question} ${scene.answer} ${scene.title[0]} ${scene.observation[0]} ${scene.experiment[0]} ${scene.nextStep[0]} ${scene.punctuation[0]}`,`${scene.question} ${scene.answer} ${scene.title[0]} ${scene.observation[0]} ${scene.experiment[0]} ${scene.nextStep[0]} ${scene.punctuation[1]}`);}
@@ -116,15 +118,15 @@ function render({focus=false}={}){
  const focusData=hadFocus&&active?.dataset?Object.fromEntries(attrs.filter(k=>k in active.dataset).map(k=>[k,active.dataset[k]])):null;
  const selection=hadFocus&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null;
  document.documentElement.lang=state.mode==='es'?'es':'en';document.documentElement.classList.toggle('large-text',state.large);$('#mode').value=state.mode;
- $('#nav').innerHTML=route.kind==='unit'&&route.unit==='2'?go('home',pair(['Courses','Cursos']))+go(courseHash('1st-year'),'1st Year')+go(unitHash('overview','1st-year','2'),'Unit 2')+go(unitHash('learn','1st-year','2'),tabLabel('Learn','Aprende'),state.section==='learn'?'current':'')+go(unitHash('explore','1st-year','2'),tabLabel('Explore','Explora'),state.section==='explore'?'current':''):route.kind==='unit'&&route.unit==='3'?go('home',pair(['Courses','Cursos']))+go(courseHash('1st-year'),'1st Year')+go(unitHash('overview','1st-year','3'),tabLabel('Unit 3','Unidad 3')):route.kind==='unit'?[['home','Courses','Cursos'],['unit','Unit 1','Unidad 1'],['grammar','Grammar','Gramática'],['vocabulary','Vocabulary','Vocabulario'],['listening','Listening','Escucha'],['play','Play','Juega']].map(([id,en,es])=>go(id,tabLabel(en,es),state.section===id?'current':'')).join(''):go('home',pair(['Courses','Cursos']),route.kind==='home'?'current':'');
+ $('#nav').innerHTML=route.kind==='unit'&&route.unit==='2'?go('home',pair(['Courses','Cursos']))+go(courseHash('1st-year'),'1st Year')+go(unitHash('overview','1st-year','2'),'Unit 2')+go(unitHash('learn','1st-year','2'),tabLabel('Learn','Aprende'),state.section==='learn'?'current':'')+go(unitHash('explore','1st-year','2'),tabLabel('Explore','Explora'),state.section==='explore'?'current':''):route.kind==='unit'&&['3','4'].includes(route.unit)?go('home',pair(['Courses','Cursos']))+go(courseHash('1st-year'),'1st Year')+go(unitHash('overview','1st-year',route.unit),tabLabel('Unit '+route.unit,'Unidad '+route.unit)):route.kind==='unit'?[['home','Courses','Cursos'],['unit','Unit 1','Unidad 1'],['grammar','Grammar','Gramática'],['vocabulary','Vocabulary','Vocabulario'],['listening','Listening','Escucha'],['play','Play','Juega']].map(([id,en,es])=>go(id,tabLabel(en,es),state.section===id?'current':'')).join(''):go('home',pair(['Courses','Cursos']),route.kind==='home'?'current':'');
  $('#nav').innerHTML+=`<a href="#library" id="nav-library" data-action="open-library"${route.kind==='library'?' aria-current="page"':''}>${tabLabel('Resource library','Biblioteca de recursos')}</a>`;
  const block=aula();
  const libraryBack=libraryOrigin?`<div class="flow-actions"><a href="#${E(libraryOrigin.route)}">${L('Back to my activity','Volver a mi actividad')}</a></div>`:'';
  // Unit-specific views are registered once; the catalogue and routing stay shared.
  const term3=section=>unit3UI({L,T,E,mode:state.mode},section);
- const runtimes={unit3:Object.fromEntries(['unit','learn','explore','practise','communicate','play'].map(section=>[section,()=>term3(section)])),unit1:{unit:unitHome,learn,explore,play,practise:practice,communicate,grammar,vocabulary,listening},unit2:{practise:()=>block.view('practise'),communicate:()=>block.view('communicate'),play:()=>block.view('play'),unit:()=>renderUnit2Overview({L}).replaceAll('href="#course/1st-year/unit/2/learn"','href="#course/1st-year/unit/2/learn" data-action="u2b-back"')+`<section class="page"><div class="panel"><p class="eyebrow">Learn · B</p><h2 lang="es">Mi semana escolar</h2><p>${L('Discover days, subjects, a school timetable and preferences.','Descubre días, asignaturas, un horario escolar y preferencias.')}</p><a class="primary" href="#course/1st-year/unit/2/learn" data-action="u2b-open">${L('Open Block B','Abrir el Bloque B')}</a></div></section>`+renderJourneyOverviewCard({L})+renderDayOverviewCard({L})+renderExploreAccess({L}),explore:()=>renderUnit2Explore({L,T,state:unit2ExploreState,openHelp:openUnit2Help}),learn:()=>renderDayNav({L,button,week:weekState,journey:journeyState,day:dayState})+(dayState.open?renderUnit2Day({L,T,button,state:{...dayState,mode:state.mode}}):journeyState.open?renderUnit2Journey({L,T,E,button,state:{...journeyState,mode:state.mode}}):weekState.open?renderUnit2Week({L,T,E,button,state:{...weekState,mode:state.mode}}):renderUnit2Learn({L,T,E,button,state:{...state.unit2,mode:state.mode}}))}};
+ const runtimes={unit4:Object.fromEntries(['unit','learn','explore','practise','communicate','play'].map(id=>[id,()=>unit4UI({L,T,E,mode:state.mode},id)])),unit3:Object.fromEntries(['unit','learn','explore','practise','communicate','play'].map(section=>[section,()=>term3(section)])),unit1:{unit:unitHome,learn,explore,play,practise:practice,communicate,grammar,vocabulary,listening},unit2:{practise:()=>block.view('practise'),communicate:()=>block.view('communicate'),play:()=>block.view('play'),unit:()=>renderUnit2Overview({L}).replaceAll('href="#course/1st-year/unit/2/learn"','href="#course/1st-year/unit/2/learn" data-action="u2b-back"')+`<section class="page"><div class="panel"><p class="eyebrow">Learn · B</p><h2 lang="es">Mi semana escolar</h2><p>${L('Discover days, subjects, a school timetable and preferences.','Descubre días, asignaturas, un horario escolar y preferencias.')}</p><a class="primary" href="#course/1st-year/unit/2/learn" data-action="u2b-open">${L('Open Block B','Abrir el Bloque B')}</a></div></section>`+renderJourneyOverviewCard({L})+renderDayOverviewCard({L})+renderExploreAccess({L}),explore:()=>renderUnit2Explore({L,T,state:unit2ExploreState,openHelp:openUnit2Help}),learn:()=>renderDayNav({L,button,week:weekState,journey:journeyState,day:dayState})+(dayState.open?renderUnit2Day({L,T,button,state:{...dayState,mode:state.mode}}):journeyState.open?renderUnit2Journey({L,T,E,button,state:{...journeyState,mode:state.mode}}):weekState.open?renderUnit2Week({L,T,E,button,state:{...weekState,mode:state.mode}}):renderUnit2Learn({L,T,E,button,state:{...state.unit2,mode:state.mode}}))}};
  const views=route.kind==='unit'?runtimes[findUnit(route.course,route.unit,route.level).runtime]:{};
- let html=route.kind==='home'?home():route.kind==='course'?courseHome():route.kind==='library'?(profilesResources.some(r=>r.id===route.resource)?unit3UI({L,T,E,mode:state.mode},'library',route.resource,libraryBack):block.library(route.resource,libraryBack)):(views[state.section]??unitHome)();
+ let html=route.kind==='home'?home():route.kind==='course'?courseHome():route.kind==='library'?(familyResources.some(r=>r.id===route.resource)?unit4UI({L,T,E,mode:state.mode,back:libraryBack},route.resource):profilesResources.some(r=>r.id===route.resource)?unit3UI({L,T,E,mode:state.mode},'library',route.resource,libraryBack):block.library(route.resource,libraryBack)):(views[state.section]??unitHome)();
  if(referenceVisit&&routeHash(route)===referenceVisit.route){
   const back=`<div class="flow-actions"><a href="#library">${pair(['Back to library','Volver a la biblioteca'])}</a></div>`;
   const anchor=referenceVisit.listeningId
@@ -181,6 +183,19 @@ function speak(text){const voice=window.speechSynthesis?.getVoices().find(v=>v.l
 function checkPractice(){const q=questions[state.q],raw=state.qValues[q.id]??'',val=q.type==='order'?(Array.isArray(raw)?raw.map(i=>q.tokens[i]).join(' '):''):raw;if(!String(val).trim()){announce('Choose or write an answer first.','Primero elige o escribe una respuesta.');return;}const ok=check(q,val);state.qAttempted.add(q.id);state.qFeedback[q.id]=ok?'ok':'again';if(ok)state.qPractised.add(q.id);render();announce(ok?'That response fits.':'Read the explanation and try another response.',ok?'La respuesta encaja.':'Lee la explicación y prueba otra respuesta.');}
 function download(){const notes=state.commWork[state.commMode+'-'+state.commTask];const task=workshops.find(t=>t.id===state.commTask);const text=`Hola y bienvenidos · My invented encounter / Mi encuentro inventado\n\n${notes?.trim()?task.title.join(' / ')+'\n'+notes+'\n\n':''}${state.draft}\n\nReflection / Reflexión\n${state.reflection}\n\nThis writing has not been automatically graded. / Este texto no se ha calificado automáticamente.`;const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='mi-encuentro.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const ordinaryLink=e=>!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&(e.button===0||e.button===undefined);
+main.addEventListener('input',e=>{if(e.target.matches('[data-four-input],[data-talk]'))fourInput(e.target)});
+main.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-four]');
+ if(!btn)return;
+ const key=btn.dataset.four;
+ fourAction(key);
+ render();
+ const match=[...main.querySelectorAll('[data-four]')].find(x=>x.dataset.four===key&&!x.disabled);
+ const output=main.querySelector('#u4-response');
+ const target=(/^(page|next):/.test(key)?main.querySelector('#u4-title'):output)||match||main.querySelector('#u4-title');
+ target?.focus({preventScroll:true});
+ if(target&&(!match||target.getBoundingClientRect().bottom>innerHeight||target.getBoundingClientRect().top<0))target.scrollIntoView({block:'nearest'});
+});
 function onAction(e){const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
  if(action==='open-library'&&ordinaryLink(e)){
   if(route.kind==='unit'&&!referenceVisit)libraryOrigin={route:routeHash(route),focus:b.id};
@@ -302,7 +317,7 @@ function onAction(e){const b=e.target.closest('[data-action]');if(!b)return;cons
  if(action==='mission-complete'){complete('communicate');render();announce('Your communication practice is recorded. This is not an automatic language grade.','Se ha registrado tu práctica comunicativa. No es una nota automática de lengua.');return;}
  if(action==='vocab-tab'){state.vocabTab=b.dataset.tab;render();return;}
  if(action==='download'){download();return;}if(action==='print'){window.print();return;}
- if(action==='forget'){try{forgetProgress(localStorage);state.storageError=false;}catch{state.storageError=true;}state.saving=false;state.completed.clear();$('#options').close();render();announce('Saved practice has been forgotten on this device.','Se ha borrado la práctica guardada en este dispositivo.');}
+ if(action==='forget'){try{forgetProgress(localStorage);state.storageError=false;}catch{state.storageError=true;}state.saving=false;state.completed.clear();fourCompleted.clear();$('#options').close();render();announce('Saved practice has been forgotten on this device.','Se ha borrado la práctica guardada en este dispositivo.');}
 }
 document.body.addEventListener('click',onAction);
 document.body.addEventListener('submit',e=>{if(e.target.id==='practice-form'){e.preventDefault();checkPractice();}});
@@ -338,12 +353,12 @@ main.addEventListener('toggle',e=>{if(e.target.matches('details[data-lesson]')&&
 main.addEventListener('play',e=>{
  const player=e.target;
  if(player.tagName==='AUDIO')setAudioSpeed(player,audioSpeed);
- const group=player.closest?.('.unit3')?.classList?.contains?.('unit3')?'audio':player.matches?.('audio[data-journey-audio]')?'audio[data-journey-audio]':null;
+ const group=player.closest?.('.u4')?'audio':player.closest?.('.unit3')?.classList?.contains?.('unit3')?'audio':player.matches?.('audio[data-journey-audio]')?'audio[data-journey-audio]':null;
  if(group)for(const other of main.querySelectorAll?.(group)??[])if(other!==player)other.pause?.();
 },true);
 main.addEventListener('toggle',e=>{if(e.target.id?.startsWith('comm-support-')&&e.target.isConnected)state.commOpen[e.target.open?'add':'delete'](e.target.id.slice('comm-support-'.length));},true);
 main.addEventListener('toggle',e=>{if(e.target.id==='u2b-ideal')weekState.idealOpen=e.target.open;},true);
-main.addEventListener('error',e=>{if(e.target.matches?.('audio[data-explore-audio]')||e.target.matches?.('audio#u2-object-audio, audio#u2-phrase-audio')||e.target.matches?.('audio[data-week-audio]')||e.target.matches?.('audio[data-journey-audio]')){e.target.hidden=true;e.target.nextElementSibling.hidden=false;}else if(e.target.tagName==='AUDIO'&&e.target.closest?.('.unit3')){const message=e.target.parentElement.querySelector('[data-audio-error]');if(message)message.hidden=false;}},true);
+main.addEventListener('error',e=>{if(e.target.matches?.('audio[data-four-audio]')||e.target.matches?.('audio[data-explore-audio]')||e.target.matches?.('audio#u2-object-audio, audio#u2-phrase-audio')||e.target.matches?.('audio[data-week-audio]')||e.target.matches?.('audio[data-journey-audio]')){e.target.hidden=true;e.target.nextElementSibling.hidden=false;}else if(e.target.tagName==='AUDIO'&&e.target.closest?.('.unit3')){const message=e.target.parentElement.querySelector('[data-audio-error]');if(message)message.hidden=false;}},true);
 $('#mode').addEventListener('change',e=>{state.mode=e.target.value;render();announce('Language changed. Your current work is still here.','Idioma cambiado. Tu trabajo actual sigue aquí.');});
 $('#settings').addEventListener('click',()=>openOptions());
 $('#options').addEventListener('change',e=>{if(e.target.id==='large-text'){state.large=e.target.checked;document.documentElement.classList.toggle('large-text',state.large);}if(e.target.id==='save-progress'){state.saving=e.target.checked;if(!state.saving){try{forgetProgress(localStorage);}catch{state.storageError=true;}}else save();}});
@@ -389,6 +404,10 @@ window.addEventListener('hashchange',()=>{
   if(returning)unit2ExploreState.lab=visit.lab;
  }
  render({focus:true});
+ if(returnFocus?.startsWith('u4-')){
+  const help=main.querySelector('.u4-help');
+  if(help)help.open=true;
+ }
  if(referenceFocus||returnFocus)aulaFocus(referenceFocus??returnFocus,true);
  const helpFocus=returning?document.getElementById('context-help-'+visit.id):visit&&location.hash===unit2LearnHash?document.getElementById(visit.more.heading):null;
  if(helpFocus){

@@ -15,7 +15,7 @@ test('five library entries and three new activities have stable routes; bilingua
  assert.deepEqual(findResources('school timetable','vocabulary','1st-year').map(r=>r.id),['school-week']);
  assert.deepEqual(findResources('gustan','grammar').map(r=>r.id),['gustar']);
  assert.equal(findResources('gustan','vocabulary').length,0);
- assert.equal(findResources('','grammar').length,6);
+ assert.equal(findResources('','grammar').length,8);
  assert.equal(findResources('','','2nd-year').length,0);
 });
 
@@ -211,8 +211,8 @@ test('agreement teaching includes all four rows and practises both rule and mean
 
 
 test('shared index retains five full Unit 2 resources and links eight original Unit 1 resources',()=>{
- assert.equal(libraryEntries.length,15);
- assert.equal(new Set(libraryEntries.map(r=>r.id)).size,15);
+ assert.equal(libraryEntries.length,19);
+ assert.equal(new Set(libraryEntries.map(r=>r.id)).size,19);
  assert.equal(unit1References.length,8);
  assert.deepEqual(libraryEntries.filter(r=>resources.some(original=>original.id===r.id)),resources);
  assert.deepEqual(findResources('dieciseis','vocabulary','1st-year').map(r=>r.id),['u1-numbers']);
