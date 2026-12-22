@@ -3,14 +3,17 @@ const prompts=[
  ['¿Cuántas personas hay en tu familia?', 'How many people are in your family?'],
  ['¿Tienes hermanos?', 'Do you have any brothers or sisters?'],
  ['¿Cómo es tu familia?', 'What is your family like?'],
- ['¿Tienes mascotas?', 'Do you have any pets?']
+ ['¿Tienes mascotas?', 'Do you have any pets?'],
+ ['¿Cómo se llama tu mascota?', 'What’s your pet called?']
 ];
 const portraits=[
- ['Somos cuatro.', 'Tengo una hermana.', 'Mi familia es divertida.', 'Tengo un perro blanco.', 'Cuatro','Una hermana','Divertida','Un perro blanco','Mi hermana y yo jugamos con el perro.'],
+ ['Somos cuatro.', 'Tengo una hermana.', 'Mi familia es divertida.', 'Tengo un perro blanco.', 'Cuatro','Una hermana','Divertida','Un perro blanco','Mi hermana y yo paseamos con el perro.'],
  ['Somos cuatro.', 'Tengo un hermano.', 'Mi familia es tranquila.', 'Tengo una gata negra.', 'Cuatro','Un hermano','Tranquila','Una gata negra','Mi hermano y yo cuidamos a la gata.'],
  ['Somos tres.', 'Tengo una hermana.', 'Mi familia es tranquila.', 'Tengo una gata negra.', 'Tres','Una hermana','Tranquila','Una gata negra','Mi hermana y yo cuidamos a la gata.'],
- ['Somos tres.', 'Tengo un hermano.', 'Mi familia es divertida.', 'Tengo un perro blanco.', 'Tres','Un hermano','Divertida','Un perro blanco','Mi hermano y yo jugamos con el perro.']
+ ['Somos tres.', 'Tengo un hermano.', 'Mi familia es divertida.', 'Tengo un perro blanco.', 'Tres','Un hermano','Divertida','Un perro blanco','Mi hermano y yo paseamos con el perro.']
 ];
+for(const [i,p] of portraits.entries())p.push('Se llama '+['Coco','Luna','Miel','Pipo'][i]+'.');
+const reply=(p,i)=>p[i===4?9:i];
 const criteria=[
  ['I wrote how many people there are and named a relative.', 'He dicho cuántos somos y he mencionado a un familiar.'],
  ['My description agrees with familia. I checked the ending.', 'He comprobado que el adjetivo concuerda con «familia».'],
@@ -63,19 +66,19 @@ export function talk({L,E,mode}){
  }else if(s.stage==='role'){
   body=`${title(0,'B · Your secret','B · Tu secreto')}
    <p>${L('Remember your four clues. Hide the card, pass the screen to A and answer in Spanish. If you forget, ask A to look away and check again.', 'Recuerda las cuatro pistas. Oculta la tarjeta, pasa la pantalla a A y responde en español. Si se te olvida algo, pide a A que aparte la mirada y vuelve a mirar.')}</p>
-   <div class="t4-secret" lang="es">${card.slice(0,4).map(x=>`<b>${x}</b>`).join('')}</div>
+   <div class="t4-secret" lang="es">${[...card.slice(0,4),card[9]].map(x=>`<b>${x}</b>`).join('')}</div>
    ${btn('hide',L('Hide and pass to A','Ocultar y pasar a A'),'primary')}`;
  }else if(s.stage==='find'){
   const enough=s.asked.length>=2;
-  const diff=s.guess<0?-1:s.asked.find(i=>portraits[s.guess][i]!==card[i]);
+  const diff=s.guess<0?-1:s.asked.find(i=>reply(portraits[s.guess],i)!==reply(card,i));
   body=`${title(0,'A · Behind the camera','A · Tras la cámara')}
    <p>${s.pair?L('Ask B at least two questions aloud. Tap each question after B answers. Listen carefully and pick the right portrait below.', 'Haz al menos dos preguntas en voz alta. Toca cada pregunta después de que B responda. Escucha y elige el retrato correcto.') : L('Say at least two questions aloud. Tap each to read the reply. Which portrait matches?', 'Haz al menos dos preguntas en voz alta. Toca cada una para leer la respuesta. ¿Qué retrato coincide?')}</p>
-   <div class="t4-options">${prompts.map(([q,en],i)=>btn('ask-'+i,es(q)+(s.translations?`<small lang="en">${en}</small>`:'')+(s.asked.includes(i)?`<strong>${s.pair?'✓ '+L('Asked','Hecha'):es(card[i])}</strong>`:''),'',s.asked.includes(i))).join('')}</div>
+   <div class="t4-options">${prompts.map(([q,en],i)=>btn('ask-'+i,es(q)+(s.translations?`<small lang="en">${en}</small>`:'')+(s.asked.includes(i)?`<strong>${s.pair?'✓ '+L('Asked','Hecha'):es(reply(card,i))}</strong>`:''),'',s.asked.includes(i))).join('')}</div>
    <div class="t4-actions">${mode!=='es'?btn('translations',s.translations?'Hide English':'Show English','',s.translations):''}
    ${s.pair?btn('pair',L('B only · Check secret','Solo B · Ver secreto')):''}</div>
    <p role="status">${!enough?L('Ask two questions to unlock the portraits.','Haz dos preguntas para desbloquear los retratos.'):s.guess<0?L('Pick a portrait. If two still fit, ask another question.', 'Elige un retrato. Si todavía hay dos posibles, haz otra pregunta.'):diff===undefined?L('That one fits so far. Ask one more question to tell them apart.', 'Ese encaja por ahora. Haz otra pregunta para distinguirlos.'):L('Check this clue again. Ask or read the reply once more.', 'Revisa esta pista. Vuelve a preguntar o a leer la respuesta.')+' '+es(prompts[diff][0])}</p>
    <div class="t4-strip">${portraits.map((p,i)=>{
-    const label=ribbon(i)+es(p.slice(4,8).join(' · '));
+    const label=ribbon(i)+es([...p.slice(4,8),p[9]].join(' · '));
     return enough?btn('pick-'+i,label,'',s.guess===i):`<div>${label}</div>`;
    }).join('')}</div>`;
  }else if(s.stage==='write'){

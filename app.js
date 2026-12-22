@@ -1,3 +1,4 @@
+import {familyResources} from './data/album.mjs';
 import {unit4UI,fourAction,fourInput,fourCompleted} from './unit4.mjs';
 import {unit3UI,u3,changeU3} from './unit3.mjs';
 import {profilesResources} from './data/unit3.mjs';
@@ -125,7 +126,7 @@ function render({focus=false}={}){
  const term3=section=>unit3UI({L,T,E,mode:state.mode},section);
  const runtimes={unit4:Object.fromEntries(['unit','learn','explore','practise','communicate','play'].map(id=>[id,()=>unit4UI({L,T,E,mode:state.mode},id)])),unit3:Object.fromEntries(['unit','learn','explore','practise','communicate','play'].map(section=>[section,()=>term3(section)])),unit1:{unit:unitHome,learn,explore,play,practise:practice,communicate,grammar,vocabulary,listening},unit2:{practise:()=>block.view('practise'),communicate:()=>block.view('communicate'),play:()=>block.view('play'),unit:()=>renderUnit2Overview({L}).replaceAll('href="#course/1st-year/unit/2/learn"','href="#course/1st-year/unit/2/learn" data-action="u2b-back"')+`<section class="page"><div class="panel"><p class="eyebrow">Learn · B</p><h2 lang="es">Mi semana escolar</h2><p>${L('Discover days, subjects, a school timetable and preferences.','Descubre días, asignaturas, un horario escolar y preferencias.')}</p><a class="primary" href="#course/1st-year/unit/2/learn" data-action="u2b-open">${L('Open Block B','Abrir el Bloque B')}</a></div></section>`+renderJourneyOverviewCard({L})+renderDayOverviewCard({L})+renderExploreAccess({L}),explore:()=>renderUnit2Explore({L,T,state:unit2ExploreState,openHelp:openUnit2Help}),learn:()=>renderDayNav({L,button,week:weekState,journey:journeyState,day:dayState})+(dayState.open?renderUnit2Day({L,T,button,state:{...dayState,mode:state.mode}}):journeyState.open?renderUnit2Journey({L,T,E,button,state:{...journeyState,mode:state.mode}}):weekState.open?renderUnit2Week({L,T,E,button,state:{...weekState,mode:state.mode}}):renderUnit2Learn({L,T,E,button,state:{...state.unit2,mode:state.mode}}))}};
  const views=route.kind==='unit'?runtimes[findUnit(route.course,route.unit,route.level).runtime]:{};
- let html=route.kind==='home'?home():route.kind==='course'?courseHome():route.kind==='library'?(profilesResources.some(r=>r.id===route.resource)?unit3UI({L,T,E,mode:state.mode},'library',route.resource,libraryBack):block.library(route.resource,libraryBack)):(views[state.section]??unitHome)();
+ let html=route.kind==='home'?home():route.kind==='course'?courseHome():route.kind==='library'?(familyResources.some(r=>r.id===route.resource)?unit4UI({L,T,E,mode:state.mode,back:libraryBack},route.resource):profilesResources.some(r=>r.id===route.resource)?unit3UI({L,T,E,mode:state.mode},'library',route.resource,libraryBack):block.library(route.resource,libraryBack)):(views[state.section]??unitHome)();
  if(referenceVisit&&routeHash(route)===referenceVisit.route){
   const back=`<div class="flow-actions"><a href="#library">${pair(['Back to library','Volver a la biblioteca'])}</a></div>`;
   const anchor=referenceVisit.listeningId
@@ -403,6 +404,10 @@ window.addEventListener('hashchange',()=>{
   if(returning)unit2ExploreState.lab=visit.lab;
  }
  render({focus:true});
+ if(returnFocus?.startsWith('u4-')){
+  const help=main.querySelector('.u4-help');
+  if(help)help.open=true;
+ }
  if(referenceFocus||returnFocus)aulaFocus(referenceFocus??returnFocus,true);
  const helpFocus=returning?document.getElementById('context-help-'+visit.id):visit&&location.hash===unit2LearnHash?document.getElementById(visit.more.heading):null;
  if(helpFocus){

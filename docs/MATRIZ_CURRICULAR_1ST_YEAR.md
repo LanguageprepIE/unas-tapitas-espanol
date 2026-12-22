@@ -55,3 +55,19 @@ Evidencia: [Learn A](../unit2-learn.mjs), [Learn B](../unit2-week.mjs), [Learn C
 | U2 Explore | ¿Cómo llegamos al colegio? | Relacionar transporte, distancia y duración con el enunciado | 1.2 D; 2.2 D; 1.13 / 1.15 P | Cambiar el escenario o los minutos modifica un modelo interpretable; no prueba conversación, narración ni uso de distintos tiempos. |
 
 Practise, Communicate y Play de U2 no tienen filas porque no están publicados. La matriz orienta una revisión futura; no obliga a adaptar actividades ni a cubrir todos los LO en estas dos unidades.
+
+## Mi familia · U4 · 22 de diciembre de 2026
+
+Diseño aprobado. Versión de revisión docente. Los resultados corresponden a MFL 2025 y describen contribuciones parciales a la progresión de Junior Cycle.
+
+| Función y conocimientos previos | Learn | Explore | Practise | Aplicación y evidencia | Biblioteca | Resultados |
+|---|---|---|---|---|---|---|
+| Presentar familiares, recuperar artículos y concordancia U2 | A, parentescos y plurales | Cuatro voces | La familia | Nombrar relaciones desde dos perspectivas y presentar el álbum | familia, agreement | 1.5, 1.12, 2.2 |
+| Expresar relaciones con de y posesivos, recuperar nombre U1 | B, mi/mis, tu/tus, su/sus | Los posesivos | ¿De quién es? | Pie de foto con cambio de narrador | posesivos, u1-names | 1.13, 2.1, 2.4 |
+| Contar y preguntar, números U1 y hay/tengo U2 | C, somos y negación | La foto imposible | Dos mensajes | Intercambio oral en pareja o lectura de respuestas simuladas individualmente | objects, u1-numbers | 1.2, 1.4, 1.9 |
+| Describir a una mascota, colores y rasgos U3 | D, mascotas y diminutivos receptivos | La foto imposible | Dani, cartel y dos condiciones | Describir una mascota y explicar el hogar adecuado | mascotas, describir-a-alguien | 1.5, 1.12, 1.16 |
+| Reconocer quién actúa, introducir -ar con apoyo | D, cuidar y pasear | Taller de verbos | El pie de foto | Acción opcional en el álbum | verbos-ar | 2.1, 2.2 |
+| Comparar una escena y tres generaciones | E, Quito y dos Sofías | Cuatro voces | Lectura guiada de la postal | Comparación breve con una escena conocida, sin generalizar | familia | 1.5, acercamiento cultural |
+| Producir y presentar | A–D, edad y cumpleaños U1/U3 | Cambios de perspectiva | Escritura libre con modelo | Presentar sin texto y autocotejar. Sin calificación automática | u1-age, fechas-y-cumpleanos | 1.13, 1.14 parcial |
+
+Quedan para consolidación posterior nuestro/vuestro y variantes, conjugación completa productiva de -ar y verbos regulares en -er/-ir. Diminutivos y malas pulgas son de reconocimiento. Play es opcional.

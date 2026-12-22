@@ -44,3 +44,46 @@ test('Album perspectives, possession and verb lab',()=>{
   fourAction('page:explore:'+p); actions.forEach(fourAction);assert(ui('explore').includes(result));
  }
 });
+
+test('Three levels include all valid card labels',()=>{
+ for(let i=0;i<3;i++){
+  fourAction('game:level'+i);
+  const html=ui('play');assert.doesNotMatch(html,/undefined/);
+  assert.equal([...html.matchAll(/data-four="game:p\d"/g)].length,4+i*2);
+ }
+});
+test('Photo booth rejects wrong cast and keeps six prints',()=>{
+ fourAction('modeGame:1');fourAction('snap');assert.match(ui('play'),/Oops/);
+ for(const selection of [[1,2],[1,2],[0,1],[0,2,3],[4,5,6],[1,7]]){
+  selection.forEach(n=>fourAction('cast:'+n));fourAction('snap');
+ }
+ assert.match(ui('play'),/Álbum completo/);
+ assert.equal(ui('play').match(/class="u4-print"/g).length,6);
+});
+test('Family references, counter and narrator',()=>{
+ for(const id of ['familia','mascotas','posesivos','verbos-ar'])for(const m of ['en','es','bi']){
+  assert.match(ui(id,m),/href="#library"/);
+  assert.doesNotMatch(ui(id,m),/undefined|NaN/);
+ }
+ fourAction('page:explore:1');fourAction('pets:2');fourAction('people:1');fourAction('view:0');
+ assert.match(ui('explore'),/somos tres/);fourAction('view:1');assert.match(ui('explore'),/Vera tiene dos perros/);
+});
+test('Album preserves editing, reordering and hides text in oral mode',()=>{
+ fourAction('modeTalk:1');fourAction('add:9');fourAction('move:4');
+ fourInput({dataset:{fourInput:'caption4'},value:'Mi gata es cariñosa.'});
+ fourAction('show:1');assert.match(ui('communicate'),/Mi gata es cariñosa/);
+ fourAction('show:2');assert.doesNotMatch(ui('communicate'),/Mi gata es cariñosa/);
+ fourAction('show:0');fourAction('remove:3');assert.doesNotMatch(ui('communicate'),/Mi gata es cariñosa/);
+});
+test('Interview supports a pet name and caption review',()=>{
+ fourAction('modeTalk:0');fourAction('talk:solo');fourAction('talk:ask-4');fourAction('talk:ask-0');
+ assert.match(ui('communicate'),/Se llama/);
+ for(let i=0;i<4;i++){fourAction('talk:pick-'+i);if(ui('communicate').includes('data-talk="caption"'))break}
+ fourInput({dataset:{talk:'caption'},value:'Somos cuatro.'});fourAction('talk:review');
+ for(let i=0;i<3;i++)fourAction('talk:check-'+i);
+ assert.match(ui('communicate'),/Album complete/);
+ fourAction('modeTalk:1');
+ for(let i=0;i<4;i++)fourInput({dataset:{fourInput:'caption'+i},value:'Mi familia.'});
+ for(let i=0;i<3;i++)fourAction('review:'+i);
+ assert(fourCompleted.has('communicate'));
+});

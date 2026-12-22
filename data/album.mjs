@@ -41,17 +41,76 @@ export const tasks={
  ears:['¿Cómo es Chispa?',['Blanca, con las orejas negras','Negra, con las orejas blancas','Toda blanca'],0,'Listen for the colour after orejas (ears), then check the first colour.','Fíjate en el color después de orejas y comprueba el primer color.'],
  cats:['¿Qué mascotas tiene Dani?',['Una gata y dos perros','Dos gatos y una perrita','Dos perros y dos gatos'],1,'Listen for the number immediately before gatos. Perrita is singular.','Escucha el número que va delante de gatos. Perrita está en singular.'],
  walk:['¿Quién pasea con Chispa?',['Dani y su hermano','Dani y su madre','Dani y su padre'],2,'The ending -amos includes Dani. Who is the other person in the last sentence?','La terminación -amos incluye a Dani. ¿A quién más menciona en la última frase?'],
- poster:['¿Qué necesita Miel?',['Una casa sin perros','Una casa con perros','Una casa sin gatos'],0,'Sin means without. Check the line starting with Busco.','Sin indica ausencia. Mira la frase que empieza por Busco.'],
+ poster:['¿Qué necesita Miel?',['Una casa sin perros','Una casa con perros','Una casa sin gatos'],0,'Sin means without. Check the sentence starting with Busco.','Sin indica ausencia. Mira la frase que empieza por Busco.'],
  home:['¿Qué familia encaja mejor?',['Ana tiene un perro y un gato.','Leo no tiene perros y está en casa por la tarde.','Paz no tiene mascotas y trabaja toda la tarde fuera de casa.'],1,'Check both conditions. No dogs AND someone at home in the afternoon.','Comprueba las dos condiciones. Sin perros y con alguien en casa por la tarde.'],
- evidence:['¿Qué frase indica la edad?',['Soy pequeña.','Soy cariñosa.','Tengo cinco meses.'],2,'Size is not age. Look for a number and a unit of time.','El tamaño no indica la edad. Busca un número y una unidad de tiempo.']
+ evidence:['¿Qué frase indica la edad?',['Soy pequeña.','Soy cariñosa.','Soy una gatita de cinco meses.'],2,'Size is not age. Look for a number and a unit of time.','El tamaño no indica la edad. Busca un número y una unidad de tiempo.']
 };
 export const pages={
- learn:[['La foto',['count','who']],['La familia',['sibling']],['Las mascotas',['pet']],['Quito y Madrid',['royal']]],
- explore:[['¿Quién habla?',['relation']],['El, la, los, las',['sort']],['¿De quién es?',['owner']],['¿Quién cuida?',['verb']]],
- practise:[['Un mensaje',['cats','ears','walk']],['En adopción',['poster','home','evidence']],['El pie de foto',['write1','write2','write3']]]
+ learn:[
+ ['A · Los retratos',['sibling','mother','many']],
+ ['B · ¿De quién hablamos?',['relation','sister','grand']],
+ ['C · En mi familia somos…',['we','count','who']],
+ ['D · También son de la familia',['pet','walk','colour']],
+ ['E · Un álbum que viaja',['royal','andes']]],
+ explore:[['Cuatro voces',['voice']],['La foto imposible',['scene']],['Los posesivos',['owner']],['El taller de verbos',['verb']]],
+ practise:[
+ ['La familia',['sort','dad','sis','cousin','gran','babies','fishes','parents']],
+ ['¿De quién es?',['write1','write2','yours','mine','both','hers','order','niece']],
+ ['Dos mensajes',['topic','vname','vgran','vtotal','cats','ears','dani','walking']],
+ ['Una casa para Miel',['poster','home','evidence','afternoon','reason','age']],
+ ['El pie de foto',['write3','look','family','only','counting','small','action','negative']]]
 };
 export const gaps={
- write1:['Vera → «Nico es ___ hermano».','mi','One brother, speaking as Vera. Use the singular form of mis.','Un hermano. Hablas como Vera. Usa el singular de mis.'],
- write2:['Elena → «Vera y Nico son ___ hijos».','mis','Elena is speaking about her own children. Make mi plural.','Elena habla de sus propios hijos. Pon mi en plural.'],
- write3:['Nico → «Vera y yo ___ con el perro». (pasear)','paseamos','Drop -ar. Add the ending for nosotros to pase-.','Quita -ar. Añade a pase- la terminación de nosotros.']
+ write1:['Vera → «Nico es ___ hermano».','mi','One brother, speaking as Vera.','Vera habla de un hermano.'],
+ write2:['Elena → «Vera y Nico son ___ hijos».','mis','Elena is talking about two children of her own.','Elena habla de dos hijos suyos.'],
+ write3:['Vera y yo ___ con el perro. (pasear)','paseamos','Include yourself. Replace -ar with -amos.','Tú también participas. Cambia -ar por -amos.']
 };
+const gapRows=`mother|Vera → Elena es mi ___.|madre|mother|Es hija de Rosa.
+grand|Rosa es la madre ___ Elena.|de|Put the relationship before the name.|Primero la relación, luego el nombre.
+we|Mi madre, mi hermana y yo. En mi familia ___ tres.|somos|Include yourself in the count.|Tú también formas parte del grupo.
+colour|Chispa es de color blanco. Es ___.|blanca|Match the feminine noun perrita.|Concuerda con perrita.
+dad|Elena es mi madre. Mi papá es mi ___.|padre|Think of the word for father.|Es el masculino de madre.
+sis|Nico → Vera es mi ___.|hermana|Same mother, female sibling.|Los dos son hijos de Elena.
+cousin|La hija de mi tía es mi ___.|prima|A female cousin.|Su madre es tu tía.
+gran|Vera → Rosa es mi ___.|abuela|Your mother’s mother.|La madre de tu madre.
+babies|Un hijo y una hija → dos ___.|hijos|Use a mixed plural.|Usa el plural del grupo mixto.
+fishes|Un pez → tres ___.|peces|Remember lápiz → lápices.|Cambia z por c antes de -es.
+parents|Mi madre y mi padre → mis ___.|padres|Use the plural for parents.|Usa el plural de padre.
+yours|Tú tienes dos hermanas. Son ___ hermanas.|tus|Your, before a plural.|Hablas con la persona que tiene dos hermanas.
+mine|Corrige «mi hermanos» → ___ hermanos.|mis|My needs an s before a plural.|El sustantivo está en plural.
+both|Vera y Nico tienen un perro. Es ___ perro.|su|Count the dogs, not the owners.|Solo hay un perro.
+hers|Las mascotas de Elena → ___ mascotas.|sus|How many pets?|Hay varias mascotas.
+order|Vera’s brother → el ___ de Vera.|hermano|Relationship first.|Es hijo de Elena.
+niece|Elena → Vera es mi ___.|hija|Speak as her mother.|Habla como su madre.
+vname|¿Cómo se llama el hermano de Vera?|Nico|Listen after se llama.|Escucha después de se llama.
+vtotal|Vera → En mi familia somos ___. (letras / words)|cuatro|Listen for the number, including Vera.|Incluye a Vera.
+age|Miel tiene ___ meses. (letras / words)|cinco|Look next to meses.|Busca la palabra antes de meses.
+look|Mi hermano tiene las orejas pequeñas. Chispa tiene las orejas ___. (negro)|negras|Feminine plural.|Concuerda con las orejas.
+family|Mi familia es ___. (divertido)|divertida|Familia is one feminine noun.|Familia es femenino singular.
+only|Eva → No tengo hermanos. Soy hija ___.|única|Remember the accent on ú.|Lleva tilde en la u.
+counting|En la foto ___ cuatro personas. (hay / tengo)|hay|Say what is there.|Indica qué aparece en la foto.
+small|Un gato pequeño → un ___. (-ito)|gatito|Replace the last vowel.|Quita la o y añade -ito.
+action|Tú ___ a tu perro. (cuidar)|cuidas|The tú ending is -as.|Con tú se usa -as.
+negative|Tengo un gato. → ___ tengo gatos. (negación)|No|Negation goes before the verb.|La negación va delante del verbo.`;
+for(const row of gapRows.split('\n')){
+ const [key,p,a,en,es]=row.split('|');gaps[key]=[p,a,en,es];
+}
+Object.assign(tasks,{
+ many:['Marta tiene un hermano y una hermana. Tiene…',['dos hermanos','dos hermanas','un hermano y un primo'],0,'A mixed group can be hermanos.','Hermanos puede incluir a chicos y chicas.'],
+ sister:['Nico → «Vera es…»',['mi madre','mi hermana','mis hermanas'],1,'One female sibling.','Una sola hermana.'],
+ andes:['En la postal de Quito hay…',['un desierto','montañas','una playa'],1,'Look behind the family.','Mira detrás de la familia.'],
+ voice:['Rosa habla de Vera. Dice…',['mi hija','mi nieta','mi hermana'],1,'Follow two generations.','Sigue dos generaciones.'],
+ scene:['Nico y yo, con dos gatos. ¿Cuántas personas somos?',['Dos','Tres','Cuatro'],0,'Count the people including yourself.','Cuenta a las personas, incluyéndote.'],
+ topic:['Vera habla de…',['su colegio','su familia','su cumpleaños'],1,'Listen for a group of relatives.','Escucha las relaciones familiares.'],
+ vgran:['¿A quién menciona Vera?',['A su abuela','A su tía','A su prima'],0,'Listen to the list after madre.','Escucha la lista después de madre.'],
+ dani:['Dani…',['tiene una hermana','tiene un hermano','no tiene hermanos'],2,'Listen for the negative.','Busca la negación.'],
+ walking:['Dani pasea con Chispa y…',['su madre','su padre','su tío'],1,'Who does he name before y yo?','¿A quién menciona antes de «y yo»?'],
+ afternoon:['¿Cuándo necesita compañía Miel?',['Por la tarde','Por la mañana','Por la noche'],0,'Look for a time of day.','Busca una parte del día.'],
+ reason:['Paz no tiene mascotas. ¿Por qué no encaja?',['Tiene dos perros.','Está fuera por la tarde.','Tiene un gato.'],1,'Check the second condition.','Comprueba la segunda condición.']
+});
+export const familyResources=[
+ ['familia','vocabulary','Family members','La familia','madre padre hermano hermana hijos primos grandparents parents siblings abuelo abuela nietos tíos','Meet three generations.','Conoce tres generaciones.'],
+ ['mascotas','vocabulary','Pets','Las mascotas','perro gato pez peces mascota dog cat diminutivos','Describe a pet and show affection.','Describe a una mascota y expresa cariño.'],
+ ['posesivos','grammar','Possessives and relationships','Posesivos y relaciones','mi mis tu tus su sus de family','Change the speaker and the group size.','Cambia la voz y el número.'],
+ ['verbos-ar','grammar','Regular -ar verbs','Verbos regulares en -ar','pasear cuidar presente verb endings','Find the stem and choose an ending.','Busca la raíz y elige una terminación.']
+].map(([id,type,a,b,t,en,es])=>({id,type,title:[a,b],tags:t.split(' '),quick:[en,es],unit:'4',level:'1st-year'}));

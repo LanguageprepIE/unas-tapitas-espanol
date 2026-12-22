@@ -13,11 +13,13 @@ function shuffle(list) {
   }
   return list;
 }
+let level=1;
 function start(round) {
-  const values = shuffle([0,1,2,3,4,5,6,7]).slice(0,6);
-  const carers = shuffle([0,1,0,1,0,1]);
+  const size=4+level*2;
+  const values = shuffle([0,1,2,3,4,5,6,7]).slice(0,size);
+  const carers = shuffle([0,1,0,1,0,1,0,1].slice(0,size));
   const cards = values.map((n,i) => [n & 1, n >> 1 & 1, n >> 2 & 1, carers[i]]);
-  return {round, cards, target:Math.floor(Math.random()*6), asked:[], pick:-1, notice:'', solved:false};
+  return {round, cards, target:Math.floor(Math.random()*size), asked:[], pick:-1, notice:'', solved:false};
 }
 let s = start(1);
 export const gameDone = () => s.solved || s.round > 1;
@@ -25,6 +27,7 @@ const mismatch = card => s.asked.find(i => card[i] !== s.cards[s.target][i]);
 const remaining = () => s.cards.filter(card => mismatch(card) === undefined).length;
 
 export function gameAction(key) {
+  if(key.startsWith("level")){level=Number(key.at(-1));s=start(1);return}
   if (s.solved) {
     if (key === 'next') s = start(s.round+1);
     return;
@@ -34,7 +37,7 @@ export function gameAction(key) {
     if (s.asked.includes(i)) return;
     s.asked.push(i);
     s.notice = 'answer';
-  } else if (/^p[0-5]$/.test(key)) {
+  } else if (/^p[0-7]$/.test(key)) {
     s.pick = Number(key[1]);
     s.notice = 'pick';
   } else if (key === 'check') {
@@ -49,7 +52,7 @@ export function gameAction(key) {
 // The shapes convey the clues; matching text is always available below the illustration.
 function portrait([dog,white], i) {
   const ink = '#182f42', fur = white ? '#fffdf1' : '#293949', eye = white ? ink : '#ffebae';
-  const bg = ['#ffc285','#89d6c6','#c4bef8','#acd6f4','#f2a9ae','#e6ce8f'][i];
+  const bg = ['#ffc285','#89d6c6','#c4bef8','#acd6f4','#f2a9ae','#e6ce8f','#badf9c','#facdb5'][i];
   return `<svg viewBox="0 0 174 95" aria-hidden="true" focusable="false">
     <rect width="174" height="95" fill="${bg}"/>
     <circle cx="87" cy="69" r="60" fill="#ffffff" opacity=".36"/>
@@ -69,7 +72,7 @@ function portrait([dog,white], i) {
       ${dog ? '' : `<path d="M60 58L39 54M61 63L41 68M114 58L135 54M113 63L133 68" stroke="${white ? ink : '#996531'}"/>`}
     </g></svg>`;
 }
-const letter = i => 'ABCDEF'[i];
+const letter = i => 'ABCDEFGH'[i];
 const answer = i => `<span lang="es">${questions[i][2+s.cards[s.target][i]]}</span>`;
 function feedback(L) {
   if (s.solved) return `<strong>${L('Photo '+letter(s.pick)+' recovered!','¡Foto '+letter(s.pick)+' recuperada!')}</strong> ${L('Tell a partner about the pet and who looks after it. Can they find your photo?', 'Describe la mascota y di quién la cuida. ¿Puede tu pareja encontrar la foto?')}`;
@@ -90,7 +93,7 @@ export function game({L,mode}) {
   const btn = (key,body,attrs='') => `<button type="button" data-four="game:${key}" ${attrs}>${body}</button>`;
   return `<section class="g4">
     <div class="g4-head"><h2 lang="es">La foto sin nombre</h2><b>${L('Round','Ronda')} ${s.round}</b></div>
-    <p>${L('A classmate has lost a pet photo. Ask them questions, then choose the only photo that matches every reply. Each family here has one pet and each speaker has one sibling.', 'Alguien de tu clase ha perdido una foto de su mascota. Haz preguntas y elige la única foto que encaja con todas las respuestas. Aquí cada familia tiene una mascota y cada persona que responde tiene un hermano o una hermana.')}</p>
+    <div class="a4-row">${[0,1,2].map(i=>btn('level'+i,L('Level ','Nivel ')+(i+1)+' · '+(4+i*2),'aria-pressed="'+(i===level)+'"')).join('')}</div><p>${L('A classmate has lost a pet photo. Ask them questions, then choose the only photo that matches every reply. Each family here has one pet and each speaker has one sibling.', 'Alguien de tu clase ha perdido una foto de su mascota. Haz preguntas y elige la única foto que encaja con todas las respuestas. Aquí cada familia tiene una mascota y cada persona que responde tiene un hermano o una hermana.')}</p>
     <div class="g4-layout">
       <div class="g4-talk">
       ${questions.map(([es],i) => {

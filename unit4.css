@@ -45,3 +45,41 @@
 .a4-poster h2{color:#883319;font-family:Georgia,serif;margin:4px 0}
 @media(max-width:760px){.a4-hero,.a4-split{grid-template-columns:100%}.a4-nav{display:flex;flex-wrap:wrap;gap:4px}.a4-nav a{padding:10px 8px;flex:auto;text-align:center}.a4-nav b{display:none}.a4-index{grid-template-columns:repeat(2,minmax(0,1fr))}.a4-index a{padding:12px}.a4-row button{padding:10px}.a4-photo{max-width:440px;margin-inline:auto}}
 @media(min-width:761px) and (max-width:1000px){.a4-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.a4-nav a{padding:10px 6px;text-align:center}.a4-nav b{display:none}}
+
+.u4-face{display:inline-block;width:68px;aspect-ratio:1;border-radius:50%;background:#fffaf0 url('./assets/illustrations/retratos.webp') no-repeat;background-size:400% 400%;vertical-align:middle;flex-shrink:0}
+.u4 button .u4-face,.u4 .a4-words .u4-face{display:block;margin:0 auto 6px}
+.u4 .a4-words>div{text-align:center}
+.u4 .a4-words p{margin:6px 0;font-size:.95rem}
+.u4-leaf{border-top:1px dashed #9ab9b5;margin:24px 0;padding-top:12px}
+.u4-leaf h2{color:#963f28;font-family:Georgia,serif}
+.u4-line{padding:10px 12px;border-left:3px solid #d39245;margin:8px 0;background:#fff9e9}
+.u4-line span{font-weight:650}
+.u4-strip,.u4-frame{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.u4-frame{border:6px double #fff;background:#124e54;color:white;border-radius:20px;align-items:center;min-height:110px}
+.u4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:15px;margin:18px 0}
+.u4-print,.u4-tree{text-align:center;padding:16px;background:#fffdf6;border:1px solid #e8d4af;box-shadow:0 6px 14px #49310b13;border-radius:8px;max-width:100%}
+.u4-tree{font:600 1.2rem/1.6 Georgia;color:#104c51}
+.u4-print .u4-face{display:block;width:min(154px,100%);margin:0 auto 12px}
+.u4-strip .u4-print .u4-face{display:inline-block;width:50px}
+.u4-strip .u4-print{max-width:210px}
+.u4 label{display:block;text-align:left;margin:10px 0;font-weight:600}
+.u4 textarea,.u4 label input{display:block;font:inherit;font-weight:400;padding:10px;border:1px solid #608785;border-radius:8px;width:100%;margin-top:5px}
+.u4 textarea{min-height:105px}
+.u4-links{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:.9rem}
+.u4-links a{padding:8px 0;color:#115761;text-decoration:underline}
+.u4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.u4 button{min-height:44px}
+.u4 :focus-visible{outline:3px solid #9a420e;outline-offset:3px}
+.u4 .a4-row button[aria-pressed=true]{background:#124e54;color:white}
+.u4 .a4-row button[aria-pressed=true] .secondary{color:#fff}
+.u4 .a4-row button:is([data-four^="cast:"],[data-four^="review:"])[aria-pressed=true]::before{content:"✓ "}
+.u4 .a4-task input{max-width:100%}
+.u4 .a4-split>*{min-width:0}
+.u4 .a4-row button{max-width:100%;overflow-wrap:anywhere}
+.u4 .a4-split svg{width:100%;max-width:440px}
+.u4 .u4-grid .a4-row button{font-size:.92rem;padding:8px}
+@media(max-width:600px){.u4 .u4-links{font-size:.83rem;gap:0 10px}.u4 .a4-row{gap:6px}.u4 .u4-face{width:54px}.u4 .u4-print .u4-face{width:110px}.u4 .u4-strip .u4-face{width:45px}}
+.u4-help summary{cursor:pointer;min-height:44px;padding:10px 0;color:#12545b;font-weight:650}
+.u4-help{border-bottom:1px dashed #91acab}
+.u4 .a4-row button{line-height:1.35}
+@media(max-width:600px){.u4 button[data-four^="page:"]{font-size:.84rem;padding:7px}.u4 .a4-paper{padding:14px}}
